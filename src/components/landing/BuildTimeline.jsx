@@ -1,69 +1,84 @@
 'use client';
 
+import { useState } from 'react';
+import Image from 'next/image';
 import { PACKAGES, pick } from '@/lib/landingData';
 import { t } from '@/lib/landingCopy';
 
-// The scale runs to the longest package, so every bar shares one axis.
-const SCALE_DAYS = Math.max(...PACKAGES.map((p) => p.days));
-const TICKS = [0, 2, 4, 6, 8, 10, 12, 14].filter((d) => d <= SCALE_DAYS);
+const STAGES = ['c1', 'c2', 'c3', 'c4'];
+const CONFETTI = Array.from({ length: 26 }, (_, i) => i);
 
-/**
- * The three stages drawn against a real day scale, sized to the recommended
- * package, "7–14 working days" as a picture rather than a phrase.
- */
+/** Drag through the working days and watch the shop go from empty lot to open. */
 export default function BuildTimeline({ lang, tier }) {
-  const pkg = PACKAGES[tier];
-  const stages = [t(lang, 'proc.1.t'), t(lang, 'proc.2.t'), t(lang, 'proc.3.t')];
-  const notes = [t(lang, 'g.1'), t(lang, 'g.2'), t(lang, 'g.3')];
-
-  let cursor = 0;
-  const bars = pkg.split.map((len) => {
-    const bar = { left: (cursor / SCALE_DAYS) * 100, width: (len / SCALE_DAYS) * 100 };
-    cursor += len;
-    return bar;
-  });
-
-  const total = {
-    en: `Live in ${pkg.days} working days`,
-    ms: `Siap dalam ${pkg.days} hari bekerja`,
-    zh: `${pkg.days} 个工作日上线`,
-  };
+  const [own, setOwn] = useState(null);
+  const [day, setDay] = useState(4);
+  const chosen = own ?? tier;
+  const pkg = PACKAGES[chosen];
+  const d = Math.min(day, pkg.days);
+  const [plan, build] = pkg.split;
+  const done = d >= pkg.days;
+  const progress = (d - plan) / build;
+  const stage = done ? 3 : progress <= 0 ? 0 : progress <= 0.5 ? 1 : 2;
+  const phase = d <= plan ? 1 : d <= plan + build ? 2 : 3;
 
   return (
-    <div className="lp-gantt">
-      <div className="lp-g-top">
-        <span className="lp-g-for">
-          {t(lang, 'g.for')} <b>{pkg.name}</b>
-        </span>
-        <span className="lp-g-total">{pick(total, lang)}</span>
-      </div>
-
-      <div className="lp-g-scale">
-        {TICKS.map((d) => (
-          <span key={d} className="lp-g-tick" style={{ left: `${(d / SCALE_DAYS) * 100}%` }}>
-            <span>{d === 0 ? t(lang, 'g.day0') : d}</span>
-          </span>
+    <div className="lp-lot14">
+      <div className="lp-lot14-art">
+        {STAGES.map((name, i) => (
+          <Image
+            key={name}
+            src={`/street/${name}.webp`}
+            alt=""
+            width={900}
+            height={900}
+            sizes="(max-width: 900px) 92vw, 580px"
+            className={i === stage ? 'is-on' : undefined}
+          />
         ))}
+        {done &&
+          CONFETTI.map((i) => (
+            <i
+              key={i}
+              className="lp-conf"
+              style={{
+                '--x': `${((i * 37) % 100) - 50}`,
+                '--y': `${-30 - ((i * 53) % 60)}`,
+                '--r': `${(i * 97) % 720}deg`,
+                '--c': ['#ff66c4', '#ffd58a', '#4fe3d0', '#fff'][i % 4],
+                animationDelay: `${(i % 6) * 40}ms`,
+              }}
+            />
+          ))}
       </div>
-
-      <div className="lp-g-rows">
-        {stages.map((stage, i) => (
-          <div className="lp-g-row" key={stage}>
-            <div className="lp-g-label">
-              <b>{stage}</b>
-              <span>{notes[i]}</span>
-            </div>
-            <div className="lp-g-track">
-              <div
-                className="lp-g-bar"
-                style={{ left: `${bars[i].left}%`, width: `${bars[i].width}%` }}
-              />
-            </div>
-          </div>
-        ))}
+      <div className="lp-lot14-ctl">
+        <div className="lp-chips">
+          {PACKAGES.map((p, i) => (
+            <button key={p.name} type="button" className="lp-chip" aria-pressed={i === chosen} onClick={() => setOwn(i)}>
+              {p.name}
+            </button>
+          ))}
+        </div>
+        <div className="lp-day" aria-live="polite">
+          <strong>{t(lang, 'tl.day').replace('#', d)}</strong>
+          <h4>{t(lang, `proc.${phase}.t`)}</h4>
+          <p>{t(lang, `tl.${phase}`)}</p>
+        </div>
+        <input
+          type="range"
+          className="lp-range"
+          min="0"
+          max={pkg.days}
+          value={d}
+          onChange={(e) => setDay(Number(e.target.value))}
+          style={{ '--p': `${(d / pkg.days) * 100}%` }}
+          aria-label={t(lang, 'tl.sub')}
+        />
+        <div className="lp-range-ends">
+          <span>{t(lang, 'tl.day').replace('#', 0)}</span>
+          <span>{pick(pkg.timeline, lang)}</span>
+        </div>
+        <p className="lp-note">{t(lang, 'g.note')}</p>
       </div>
-
-      <p className="lp-g-note">{t(lang, 'g.note')}</p>
     </div>
   );
 }

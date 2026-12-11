@@ -8,7 +8,7 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: '#0b0b14',
+  themeColor: '#1b0620',
 };
 
 export default function Page() {
