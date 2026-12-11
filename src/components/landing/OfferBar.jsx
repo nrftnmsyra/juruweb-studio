@@ -4,15 +4,8 @@ import { useEffect, useState, useSyncExternalStore } from 'react';
 import { CTA_LINK } from '@/lib/landingData';
 import { t, CLOCK_UNITS } from '@/lib/landingCopy';
 
-// Set to an ISO date to pin the offer to a fixed deadline, e.g. '2026-10-15T23:59:59'.
-// Left null, it counts to the end of the current month and rolls over on its own.
-const OFFER_ENDS = null;
-
-function deadline() {
-  if (OFFER_ENDS) return new Date(OFFER_ENDS).getTime();
-  const now = new Date();
-  return new Date(now.getFullYear(), now.getMonth() + 1, 0, 23, 59, 59).getTime();
-}
+// One-week offer. The bar removes itself once this passes; set a new date to run another.
+const OFFER_ENDS = new Date('2026-12-18T12:00:00+08:00').getTime();
 
 const pad = (n) => (n < 10 ? `0${n}` : String(n));
 
@@ -39,29 +32,20 @@ export default function OfferBar({ lang }) {
   const open = !closed && !dismissedEarlier;
 
   useEffect(() => {
-    let end = deadline();
-    const tick = () => {
-      let ms = end - Date.now();
-      if (ms <= 0) {
-        end = deadline();
-        ms = end - Date.now();
-      }
-      setLeft(ms);
-    };
+    const tick = () => setLeft(OFFER_ENDS - Date.now());
     tick();
     const id = setInterval(tick, 1000);
     return () => clearInterval(id);
   }, []);
 
-  if (!open) return null;
+  if (!open || (left !== null && left <= 0)) return null;
 
   const units = CLOCK_UNITS[lang] || CLOCK_UNITS.en;
   // Render a placeholder until the first client tick, so server and client match.
   const clock =
     left === null
       ? '-'
-      : `${Math.floor(left / 86400000)}${units[0]} ` +
-        `${pad(Math.floor(left / 3600000) % 24)}${units[1]} ` +
+      : `${pad(Math.floor(left / 3600000))}${units[1]} ` +
         `${pad(Math.floor(left / 60000) % 60)}${units[2]} ` +
         `${pad(Math.floor(left / 1000) % 60)}${units[3]}`;
 
@@ -77,7 +61,6 @@ export default function OfferBar({ lang }) {
   return (
     <div className="lp-offer">
       <div className="lp-wrap lp-offer-in">
-        <span className="lp-offer-dot" />
         <span>{t(lang, 'offer.label')}</span>
         <span className="lp-offer-clock" suppressHydrationWarning>
           {clock}

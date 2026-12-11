@@ -1,46 +1,33 @@
 'use client';
 
-import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Archivo, IBM_Plex_Mono } from 'next/font/google';
+import { Outfit } from 'next/font/google';
 import { FaWhatsapp } from 'react-icons/fa';
 
 import {
   CTA_LINK,
-  IMG_BAND,
-  IMG_CTA,
   ADDONS,
   REVIEWS,
   LANGS,
-  TRADES,
-  SITES,
-  PACKAGES,
+  pick,
   DEFAULT_FEATURES,
   tierFor,
 } from '@/lib/landingData';
 import { t } from '@/lib/landingCopy';
 
 import OfferBar from './landing/OfferBar';
-import HeroMesh from './landing/HeroMesh';
+import HeroShowcase from './landing/HeroShowcase';
 import LiveBuild from './landing/LiveBuild';
-import PortfolioWall from './landing/PortfolioWall';
+import ShopStreet from './landing/ShopStreet';
+import PackageShops from './landing/PackageShops';
+import WhichOne from './landing/WhichOne';
 import PackageMatrix from './landing/PackageMatrix';
 import BuildTimeline from './landing/BuildTimeline';
 
-// Archivo is a variable font; `wdth` gives the headlines their width morph.
-const archivo = Archivo({
-  subsets: ['latin'],
-  axes: ['wdth'],
-  variable: '--lp-font-sans',
-  display: 'swap',
-});
-const plexMono = IBM_Plex_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500'],
-  variable: '--lp-font-mono',
-  display: 'swap',
-});
+// Headings. Body copy is Source Sans 3, already loaded by the root layout.
+const outfit = Outfit({ subsets: ['latin'], variable: '--lp-font-display', display: 'swap' });
 
 /** Thin progress line pinned to the top of the viewport. */
 function useScrollRail(ref) {
@@ -48,7 +35,7 @@ function useScrollRail(ref) {
     let queued = false;
     const paint = () => {
       const max = document.documentElement.scrollHeight - window.innerHeight;
-      if (ref.current) ref.current.style.width = `${max > 0 ? (window.scrollY / max) * 100 : 0}%`;
+      if (ref.current) ref.current.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
       queued = false;
     };
     const onScroll = () => {
@@ -64,74 +51,33 @@ function useScrollRail(ref) {
 }
 
 /**
- * Reveals section rules and replays the stat count-up once each section scrolls
- * in. Figures sit in the DOM at their final value, so the page reads correctly
- * even if this never runs.
+ * Adds `cls` to a section until it scrolls in, for one-off entrances (the roller
+ * shutter, the lit windows). Set from here, so everything is visible without it.
  */
-function useReveal() {
-  useEffect(() => {
-    const sections = document.querySelectorAll('.lp-sec, .lp-band');
-    if (!('IntersectionObserver' in window)) {
-      sections.forEach((s) => s.classList.add('is-in'));
-      return undefined;
-    }
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add('is-in');
-          if (!reduce) {
-            entry.target.querySelectorAll('[data-count]').forEach((el) => {
-              const target = parseFloat(el.dataset.count);
-              const prefix = el.dataset.prefix || '';
-              const suffix = el.dataset.suffix || '';
-              const started = performance.now();
-              const step = (now) => {
-                const k = Math.min((now - started) / 1100, 1);
-                const eased = 1 - (1 - k) ** 3;
-                el.textContent = `${prefix}${Math.round(target * eased)}${suffix}`;
-                if (k < 1) requestAnimationFrame(step);
-              };
-              requestAnimationFrame(step);
-            });
-          }
-          io.unobserve(entry.target);
-        });
-      },
-      { threshold: 0.18 }
-    );
-    sections.forEach((s) => io.observe(s));
-    return () => io.disconnect();
-  }, []);
-}
-
-/** Pointer spotlight on the closing CTA. */
-function useSpotlight(ref) {
+function useEntrance(ref, cls, threshold) {
   useEffect(() => {
     const el = ref.current;
-    if (!el) return undefined;
-    let x = 0;
-    let y = 0;
-    let queued = false;
-    const paint = () => {
-      el.style.setProperty('--lp-mx', `${x}px`);
-      el.style.setProperty('--lp-my', `${y}px`);
-      queued = false;
-    };
-    const onMove = (e) => {
-      const rect = el.getBoundingClientRect();
-      x = e.clientX - rect.left;
-      y = e.clientY - rect.top;
-      if (!queued) {
-        queued = true;
-        requestAnimationFrame(paint);
-      }
-    };
-    el.addEventListener('pointermove', onMove, { passive: true });
-    return () => el.removeEventListener('pointermove', onMove);
-  }, [ref]);
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    el.classList.add(cls);
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        el.classList.remove(cls);
+        io.disconnect();
+      },
+      { threshold }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [ref, cls, threshold]);
 }
+
+/** The key swings toward the pointer and settles with the CSS transition's overshoot. */
+const swingKey = (e) => {
+  const r = e.currentTarget.getBoundingClientRect();
+  const x = (e.clientX - r.left) / r.width - 0.5;
+  e.currentTarget.style.setProperty('--swing', `${x * -34}deg`);
+};
 
 export default function LandingClient() {
   const [lang, setLang] = useState('en');
@@ -139,27 +85,17 @@ export default function LandingClient() {
   const [feats, setFeats] = useState(DEFAULT_FEATURES);
 
   const railRef = useRef(null);
-  const ctaRef = useRef(null);
   useScrollRail(railRef);
-  useReveal();
-  useSpotlight(ctaRef);
+  const ctaRef = useRef(null);
+  const facadeRef = useRef(null);
+  useEntrance(ctaRef, 'is-shut', 0.45);
+  useEntrance(facadeRef, 'is-dark', 0.15);
 
   const tier = useMemo(() => tierFor(feats), [feats]);
-  const matchCount = useMemo(
-    () => SITES.filter((s) => s.trade === tradeId).length,
-    [tradeId]
-  );
-
   const tr = useCallback((key) => t(lang, key), [lang]);
 
-  const ways = [
-    { key: 'w1', ours: false },
-    { key: 'w2', ours: false },
-    { key: 'w3', ours: true },
-  ];
-
   return (
-    <div className={`lp ${archivo.variable} ${plexMono.variable}`} lang={lang}>
+    <div className={`lp ${outfit.variable}`} lang={lang}>
       <div className="lp-rail" ref={railRef} />
       <OfferBar lang={lang} />
 
@@ -199,33 +135,49 @@ export default function LandingClient() {
           </div>
 
           <a
-            className="lp-btn lp-btn--pink lp-btn--sm lp-nav-cta"
+            className="lp-btn lp-btn--wa lp-btn--sm lp-nav-cta"
             href={CTA_LINK}
             target="_blank"
             rel="noopener noreferrer"
           >
-            {tr('nav.cta')}
+            <FaWhatsapp />
+            <span>{tr('nav.cta')}</span>
           </a>
         </div>
       </header>
 
       <main id="top">
         <section className="lp-hero">
-          <HeroMesh />
           <div className="lp-wrap lp-hero-in">
-            <h1 className="lp-hero-title" key={lang}>
-              {/* The space must sit outside the span: each word is an
-                  inline-block, which swallows a trailing space of its own. */}
-              {tr('hero.title')
-                .split(' ')
-                .map((word, i) => (
-                  <Fragment key={`${word}-${i}`}>
-                    <span style={{ animationDelay: `${0.05 + i * 0.09}s` }}>{word}</span>{' '}
-                  </Fragment>
-                ))}
-            </h1>
-            <p className="lp-hero-sub">{tr('hero.sub')}</p>
+            <h1 className="lp-hero-title">{tr('hero.title')}</h1>
+            <h2 className="lp-hero-sub">{tr('hero.sub')}</h2>
+            <div className="lp-hero-acts">
+              <a className="lp-btn lp-btn--wa" href={CTA_LINK} target="_blank" rel="noopener noreferrer">
+                <FaWhatsapp />
+                <span>{tr('hero.cta')}</span>
+              </a>
+              <a className="lp-btn lp-btn--line" href="#build">
+                {tr('hero.try')}
+              </a>
+            </div>
+          </div>
+          <HeroShowcase lang={lang} />
+        </section>
 
+        <section className="lp-sec lp-work" id="work">
+          <div className="lp-wrap lp-head">
+            <h3>{tr('street.title')}</h3>
+            <p>{tr('street.sub')}</p>
+          </div>
+          <ShopStreet lang={lang} />
+        </section>
+
+        <section className="lp-sec lp-build" id="build">
+          <div className="lp-wrap">
+            <div className="lp-head">
+              <h3>{tr('build.title')}</h3>
+              <p>{tr('build.sub')}</p>
+            </div>
             <LiveBuild
               lang={lang}
               tradeId={tradeId}
@@ -237,177 +189,122 @@ export default function LandingClient() {
           </div>
         </section>
 
-        <div className="lp-ticker" aria-hidden="true">
-          <div className="lp-ticker-track">
-            {[...SITES, ...SITES].map((s, i) => (
-              <a
-                key={`${s.domain}-${i}`}
-                href={`https://${s.domain}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                tabIndex={-1}
-              >
-                {s.domain}
-              </a>
-            ))}
-          </div>
-        </div>
-
-        <section className="lp-sec" id="work">
+        <section className="lp-sec lp-price" id="pricing">
           <div className="lp-wrap">
             <div className="lp-head">
-              <h2>{tr('work.title')}</h2>
-              <span className="lp-head-fact">
-                <b>{matchCount}</b> {tr('work.fact')}
-              </span>
+              <h3>{tr('pk.title')}</h3>
+              <p>{tr('pk.sub')}</p>
             </div>
-            <div className="lp-rule" />
-            <p className="lp-head-sub">{tr('work.sub')}</p>
-            <PortfolioWall tradeId={tradeId} />
+            <PackageShops lang={lang} tier={tier} />
+
+            <details className="lp-more">
+              <summary>{tr('pk.all')}</summary>
+              <PackageMatrix lang={lang} tier={tier} />
+              <div className="lp-addons">
+                <h4>{tr('addons.title')}</h4>
+                <div className="lp-addon-list">
+                  {ADDONS.map((a) => (
+                    <div className="lp-addon" key={a.label.en}>
+                      <span>{pick(a.label, lang)}</span>
+                      <strong>{pick(a.price, lang)}</strong>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </details>
+            <p className="lp-terms">{tr('terms')}</p>
           </div>
         </section>
 
-        <section className="lp-band" style={{ '--lp-bg': `url(${IMG_BAND})` }}>
-          <div className="lp-wrap lp-band-in">
-            <div>
-              <h2>{tr('band.title')}</h2>
-              <p>{tr('band.sub')}</p>
-            </div>
-            <div className="lp-band-stats">
-              <div>
-                <b data-count="20" data-suffix="+">
-                  20+
-                </b>
-                <span>{tr('band.1')}</span>
-              </div>
-              <div>
-                <b data-count="14" data-prefix="3–">
-                  3–14
-                </b>
-                <span>{tr('band.2')}</span>
-              </div>
-              <div>
-                <b data-count="100" data-suffix="%">
-                  100%
-                </b>
-                <span>{tr('band.3')}</span>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="lp-sec" id="pricing">
+        <section className="lp-sec lp-time" id="timeline">
           <div className="lp-wrap">
             <div className="lp-head">
-              <h2>{tr('price.title')}</h2>
-              <span className="lp-head-fact">{tr('price.fact')}</span>
+              <h3>{tr('tl.title')}</h3>
+              <p>{tr('tl.sub')}</p>
             </div>
-            <div className="lp-rule" />
-            <p className="lp-head-sub">{tr('price.sub')}</p>
-
-            <PackageMatrix lang={lang} tier={tier} />
-
-            <div className="lp-addons">
-              <h3>{tr('addons.title')}</h3>
-              <div className="lp-addon-list">
-                {ADDONS.map((a) => (
-                  <div className="lp-addon" key={a.label}>
-                    <span>{a.label}</span>
-                    <strong>{a.price}</strong>
-                  </div>
-                ))}
-              </div>
-              <p className="lp-terms">{tr('terms')}</p>
-            </div>
-          </div>
-        </section>
-
-        <section className="lp-sec" id="timeline">
-          <div className="lp-wrap">
-            <div className="lp-head">
-              <h2>{tr('proc.title')}</h2>
-              <span className="lp-head-fact">{tr('proc.fact')}</span>
-            </div>
-            <div className="lp-rule" />
             <BuildTimeline lang={lang} tier={tier} />
           </div>
         </section>
 
-        <section className="lp-sec" id="ways">
-          <div className="lp-wrap">
-            <div className="lp-head">
-              <h2>{tr('ways.title')}</h2>
-              <span className="lp-head-fact">{tr('ways.fact')}</span>
+        <section className="lp-sec lp-own" onPointerMove={swingKey}>
+          <div className="lp-wrap lp-own-in">
+            <div className="lp-own-say">
+              <h3>{tr('own.title')}</h3>
+              <p>{tr('band.sub')}</p>
             </div>
-            <div className="lp-rule" />
-            <p className="lp-head-sub">{tr('ways.sub')}</p>
-
-            <div className="lp-ways">
-              {ways.map(({ key, ours }) => (
-                <div className={`lp-way ${ours ? 'is-ours' : ''}`} key={key}>
-                  <h3>{tr(`${key}.t`)}</h3>
-                  <p>{tr(`${key}.d`)}</p>
-                  <dl>
-                    <div>
-                      <dt>{tr('w.cost')}</dt>
-                      <dd>{ours ? 'RM 699 – 1,499' : tr(`${key}.cost`)}</dd>
-                    </div>
-                    <div>
-                      <dt>{tr('w.time')}</dt>
-                      <dd>{tr(`${key}.time`)}</dd>
-                    </div>
-                    <div>
-                      <dt>{tr('w.own')}</dt>
-                      <dd>{tr(`${key}.own`)}</dd>
-                    </div>
-                  </dl>
-                  <p className="lp-way-best">{tr(`${key}.best`)}</p>
-                </div>
-              ))}
+            <div className="lp-keys">
+              <Image className="lp-key" src="/street/wkey.webp" alt="" width={460} height={745} sizes="260px" />
+              <dl className="lp-tag">
+                <dt className="lp-tag-t">{tr('own.deed')}</dt>
+                {[
+                  ['own.who', 'own.you'],
+                  ['Domain', 'own.name'],
+                  ['Hosting', 'own.name'],
+                  ['own.when', 'own.day'],
+                ].map(([a, b]) => (
+                  <div key={a}>
+                    <dt>{a.includes('.') ? tr(a) : a}</dt>
+                    <dd>{tr(b)}</dd>
+                  </div>
+                ))}
+              </dl>
             </div>
           </div>
         </section>
 
-        <section className="lp-sec" id="reviews">
+        <section className="lp-sec lp-ways" id="ways">
           <div className="lp-wrap">
             <div className="lp-head">
-              <h2>{tr('rev.title')}</h2>
-              <span className="lp-head-fact">{tr('rev.fact')}</span>
+              <h3>{tr('ways.title')}</h3>
+              <p>{tr('ways.sub')}</p>
             </div>
-            <div className="lp-rule" />
-            <div className="lp-quotes">
+            <WhichOne lang={lang} />
+          </div>
+        </section>
+
+        <section className="lp-sec lp-rev" id="reviews">
+          <div className="lp-wrap">
+            <div className="lp-head">
+              <h3>{tr('rev.title')}</h3>
+            </div>
+            <div className="lp-facade" ref={facadeRef}>
               {REVIEWS.map((r) => (
-                <blockquote className="lp-quote" key={r.quoteKey}>
-                  <p>{tr(r.quoteKey)}</p>
-                  <cite>
-                    {r.name} · {r.role}
-                  </cite>
+                <blockquote className="lp-win" key={r.quoteKey}>
+                  <div className="lp-win-in">
+                    <p>{tr(r.quoteKey)}</p>
+                    <cite>
+                      {r.name}, {r.role}
+                    </cite>
+                  </div>
+                  <Image src="/street/wframe.webp" alt="" width={700} height={449} sizes="420px" />
                 </blockquote>
               ))}
             </div>
           </div>
         </section>
 
-        <section className="lp-cta" ref={ctaRef} style={{ '--lp-bg': `url(${IMG_CTA})` }}>
-          <div className="lp-wrap lp-cta-in">
-            <h2>{tr('cta.title')}</h2>
+        <section className="lp-cta" ref={ctaRef}>
+          <div className="lp-cta-sign" aria-hidden="true">
+            {tr('tl.open')}
+          </div>
+          <div className="lp-wrap">
+            <h3>{tr('cta.title')}</h3>
             <p>{tr('cta.body')}</p>
-            <a
-              className="lp-btn lp-btn--pink"
-              href={CTA_LINK}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <a className="lp-btn lp-btn--wa" href={CTA_LINK} target="_blank" rel="noopener noreferrer">
               <FaWhatsapp />
               <span>{tr('cta.button')}</span>
             </a>
           </div>
+          <div className="lp-shutter" aria-hidden="true" />
         </section>
       </main>
 
       <footer className="lp-foot">
         <div className="lp-wrap lp-foot-in">
-          <span>{tr('foot.copy')}</span>
+          <p>
+            <strong>{tr('foot.copy')}</strong>
+            {tr('foot.line')}
+          </p>
           <nav>
             <a href="#pricing">{tr('nav.pricing')}</a>
             <a href={CTA_LINK} target="_blank" rel="noopener noreferrer">
@@ -420,6 +317,3 @@ export default function LandingClient() {
     </div>
   );
 }
-
-// Re-exported so the data module stays the only place package facts live.
-export { PACKAGES, TRADES };

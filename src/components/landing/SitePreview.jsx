@@ -1,8 +1,10 @@
 'use client';
 
-import { FaWhatsapp } from 'react-icons/fa';
-import { pick } from '@/lib/landingData';
+import { FaChair, FaHeartbeat, FaPaintRoller, FaTruck, FaUtensils, FaWhatsapp } from 'react-icons/fa';
+import { TRADE_COLORS, pick } from '@/lib/landingData';
 import { t } from '@/lib/landingCopy';
+
+const ICONS = { rental: FaTruck, home: FaPaintRoller, retail: FaChair, food: FaUtensils, health: FaHeartbeat };
 
 /** One collapsible block of the mock site. Height animates via grid-template-rows. */
 function Block({ on, heading, children }) {
@@ -21,6 +23,8 @@ function Block({ on, heading, children }) {
  * Everything is drawn in CSS, so it needs no images and stays sharp at any size.
  */
 export default function SitePreview({ trade, feats, lang }) {
+  const Icon = ICONS[trade.id];
+
   return (
     <div className="lp-stage-side">
       <div className="lp-device">
@@ -35,7 +39,7 @@ export default function SitePreview({ trade, feats, lang }) {
           </span>
         </div>
 
-        <div className="lp-site">
+        <div className="lp-site" style={{ '--pink': TRADE_COLORS[trade.id] }}>
           <div className="lp-s-nav">
             <span className="lp-s-logo" />
             <span className="lp-s-brand">{pick(trade.brand, lang)}</span>
@@ -53,7 +57,9 @@ export default function SitePreview({ trade, feats, lang }) {
                   <div className="lp-s-lede">{pick(trade.lede, lang)}</div>
                   <span className="lp-s-btn">{t(lang, 's.book')}</span>
                 </div>
-                <div className="lp-s-hero-img" />
+                <div className="lp-s-hero-img">
+                  <Icon />
+                </div>
               </div>
             </Block>
 
@@ -61,7 +67,9 @@ export default function SitePreview({ trade, feats, lang }) {
               <div className="lp-s-cards">
                 {[0, 1, 2].map((i) => (
                   <div className="lp-s-card" key={i}>
-                    <i />
+                    <i>
+                      <Icon />
+                    </i>
                     <b />
                     <s />
                   </div>

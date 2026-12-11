@@ -8,12 +8,6 @@ export const CTA_LINK = process.env.NEXT_PUBLIC_CTA_URL || 'https://linktr.ee/ju
 // the visitor's build pre-filled. Empty falls back to CTA_LINK.
 export const WHATSAPP_NUMBER = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '';
 
-// Background photos for the two image-backed bands.
-export const IMG_BAND =
-  'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1920&q=60';
-export const IMG_CTA =
-  'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1920&q=60';
-
 // Live client sites, tagged by trade so the wall can surface the visitor's own.
 export const SITES = [
   { name: 'Cat Rumah', domain: 'catrumah.com.my', trade: 'home' },
@@ -34,14 +28,14 @@ export const SITES = [
   { name: 'Motor Sewa', domain: 'motorsewa.com.my', trade: 'rental' },
 ];
 
-// Page skeletons drawn in the portfolio cards: [colSpan, rowSpan, kind].
-// kind 'h' = hero block, 'a' = accent block, '' = plain.
-export const WIREFRAMES = [
-  [[6, 1, ''], [6, 3, 'h'], [2, 2, ''], [2, 2, 'a'], [2, 2, ''], [6, 1, '']],
-  [[6, 1, ''], [3, 3, 'h'], [3, 3, 'a'], [3, 2, ''], [3, 2, ''], [6, 1, '']],
-  [[6, 1, ''], [4, 3, 'h'], [2, 3, 'a'], [2, 2, ''], [2, 2, ''], [2, 2, ''], [6, 1, '']],
-  [[6, 1, ''], [6, 2, 'h'], [3, 2, 'a'], [3, 2, ''], [2, 2, ''], [4, 2, ''], [6, 1, '']],
-];
+// Awning, neon and preview colour for each trade.
+export const TRADE_COLORS = {
+  rental: '#ff66c4',
+  home: '#ffa928',
+  retail: '#3ccfc0',
+  food: '#ff6f5e',
+  health: '#7fa8ff',
+};
 
 export const TRADES = [
   {
@@ -258,12 +252,12 @@ export const MATRIX = [
 ];
 
 export const ADDONS = [
-  { label: 'Domain (.com / .com.my)', price: 'RM 60–120/year' },
-  { label: 'Monthly website management', price: 'RM 80–150/month' },
-  { label: 'Extra product upload', price: 'RM 30 / 10 items' },
-  { label: 'Extra revision', price: 'RM 50' },
-  { label: 'Additional page', price: 'RM 100/page' },
-  { label: 'Logo design', price: 'RM 100–300' },
+  { label: { en: 'Domain (.com / .com.my)', ms: 'Domain (.com / .com.my)', zh: '域名 (.com / .com.my)' }, price: { en: 'RM 60–120/year', ms: 'RM 60–120/tahun', zh: 'RM 60–120/年' } },
+  { label: { en: 'Monthly website management', ms: 'Urus website bulanan', zh: '每月网站管理' }, price: { en: 'RM 80–150/month', ms: 'RM 80–150/bulan', zh: 'RM 80–150/月' } },
+  { label: { en: 'Extra product upload', ms: 'Muat naik produk tambahan', zh: '额外产品上传' }, price: { en: 'RM 30 / 10 items', ms: 'RM 30 / 10 item', zh: 'RM 30 / 10 件' } },
+  { label: { en: 'Extra revision', ms: 'Pindaan tambahan', zh: '额外修改' }, price: 'RM 50' },
+  { label: { en: 'Additional page', ms: 'Halaman tambahan', zh: '额外页面' }, price: { en: 'RM 100/page', ms: 'RM 100/halaman', zh: 'RM 100/页' } },
+  { label: { en: 'Logo design', ms: 'Reka logo', zh: 'Logo 设计' }, price: 'RM 100–300' },
 ];
 
 export const REVIEWS = [
@@ -284,6 +278,7 @@ export const LANGS = [
 /** Pick the current language out of a {en,ms,zh} bundle, falling back to English. */
 export function pick(bundle, lang) {
   if (!bundle) return '';
+  if (typeof bundle === 'string') return bundle;
   return bundle[lang] || bundle.en || '';
 }
 
