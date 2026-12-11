@@ -5,6 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Outfit } from 'next/font/google';
 import { FaWhatsapp } from 'react-icons/fa';
+import { MdChevronLeft, MdChevronRight } from 'react-icons/md';
 
 import {
   CTA_LINK,
@@ -88,7 +89,16 @@ export default function LandingClient() {
   useScrollRail(railRef);
   const ctaRef = useRef(null);
   const facadeRef = useRef(null);
-  useEntrance(ctaRef, 'is-shut', 0.45);
+  // The shop's shutter: up once its front passes mid-screen, back down when you scroll away above it.
+  useEffect(() => {
+    const el = ctaRef.current;
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    const io = new IntersectionObserver(([entry]) => el.classList.toggle('is-shut', !entry.isIntersecting), {
+      rootMargin: '0px 0px -45% 0px',
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
   useEntrance(facadeRef, 'is-dark', 0.15);
 
   const tier = useMemo(() => tierFor(feats), [feats]);
@@ -266,8 +276,29 @@ export default function LandingClient() {
           <div className="lp-wrap">
             <div className="lp-head">
               <h3>{tr('rev.title')}</h3>
+              <div className="lp-rev-ctl">
+                {[
+                  [-1, 'show.prev', MdChevronLeft],
+                  [1, 'show.next', MdChevronRight],
+                ].map(([dir, label, Icon]) => (
+                  <button
+                    key={label}
+                    type="button"
+                    className="lp-round"
+                    aria-label={tr(label)}
+                    onClick={() =>
+                      facadeRef.current.scrollBy({ left: dir * facadeRef.current.clientWidth * 0.64, behavior: 'smooth' })
+                    }
+                  >
+                    <Icon />
+                  </button>
+                ))}
+              </div>
             </div>
-            <div className="lp-facade" ref={facadeRef}>
+          </div>
+          <div className="lp-wrap lp-bldg">
+            <div className="lp-roof" aria-hidden="true" />
+            <div className="lp-facade" ref={facadeRef} tabIndex={0} role="region" aria-label={tr('rev.title')}>
               {REVIEWS.map((r) => (
                 <blockquote className="lp-win" key={r.quoteKey}>
                   <div className="lp-win-in">
@@ -283,19 +314,29 @@ export default function LandingClient() {
           </div>
         </section>
 
+        {/* Ground floor of the same building: the reviews are its upstairs windows. */}
         <section className="lp-cta" ref={ctaRef}>
-          <div className="lp-cta-sign" aria-hidden="true">
-            {tr('tl.open')}
+          <div className="lp-wrap lp-bldg">
+            <Image className="lp-board" src="/street/signboard.webp" alt="Juruweb Studio" width={2000} height={466} unoptimized />
+            <div className="lp-ground">
+              <Image className="lp-pillar" src="/street/pillar.webp" alt="" width={240} height={1057} unoptimized />
+              <div className="lp-bay">
+                <div className="lp-cta-sign" aria-hidden="true">
+                  {tr('tl.open')}
+                </div>
+                <h3>{tr('cta.title')}</h3>
+                <p>{tr('cta.body')}</p>
+                <a className="lp-btn lp-btn--wa" href={CTA_LINK} target="_blank" rel="noopener noreferrer">
+                  <FaWhatsapp />
+                  <span>{tr('cta.button')}</span>
+                </a>
+                <div className="lp-shutter" aria-hidden="true" />
+              </div>
+              <Image className="lp-pillar" src="/street/pillar.webp" alt="" width={240} height={1057} unoptimized />
+              <Image className="lp-pots" src="/street/pots.webp" alt="" width={520} height={492} unoptimized />
+            </div>
+            <div className="lp-step" aria-hidden="true" />
           </div>
-          <div className="lp-wrap">
-            <h3>{tr('cta.title')}</h3>
-            <p>{tr('cta.body')}</p>
-            <a className="lp-btn lp-btn--wa" href={CTA_LINK} target="_blank" rel="noopener noreferrer">
-              <FaWhatsapp />
-              <span>{tr('cta.button')}</span>
-            </a>
-          </div>
-          <div className="lp-shutter" aria-hidden="true" />
         </section>
       </main>
 

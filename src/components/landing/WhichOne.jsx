@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { MdCheck } from 'react-icons/md';
 import { t } from '@/lib/landingCopy';
 
 const WAYS = ['w1', 'w2', 'w3'];
@@ -15,6 +16,9 @@ export default function WhichOne({ lang }) {
       <div className="lp-which-qs">
         {WAYS.map((w, i) => (
           <button key={w} type="button" aria-pressed={i === open} onClick={() => setOpen(i)}>
+            <i aria-hidden="true">
+              <MdCheck />
+            </i>
             {t(lang, `${w}.q`)}
           </button>
         ))}
