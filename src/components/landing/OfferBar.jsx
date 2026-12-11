@@ -4,8 +4,8 @@ import { useEffect, useState, useSyncExternalStore } from 'react';
 import { CTA_LINK } from '@/lib/landingData';
 import { t, CLOCK_UNITS } from '@/lib/landingCopy';
 
-// One-week offer. The bar removes itself once this passes; set a new date to run another.
-const OFFER_ENDS = new Date('2026-12-18T12:00:00+08:00').getTime();
+// Three-day offer, so the hours stay under 100. The bar removes itself once this passes; set a new date to run another.
+const OFFER_ENDS = new Date('2026-12-14T14:00:00+08:00').getTime();
 
 const pad = (n) => (n < 10 ? `0${n}` : String(n));
 
