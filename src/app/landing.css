@@ -934,7 +934,7 @@ html:has(.lp), body:has(> .lp) { height: auto; width: auto; overflow: visible; b
 .lp-cta p { margin-top: 1rem; color: #f6dcee; font-size: 1.15rem; }
 .lp-cta .lp-btn { margin-top: 2rem; font-size: 1.1rem; padding: 1.1rem 1.8rem; }
 .lp-cta-sign { display: inline-block; padding: 0.35rem 1.3rem; margin-bottom: 1.6rem; border: 3px solid var(--pink); border-radius: 12px; color: #ffe3f4; font: 700 1.5rem var(--display); letter-spacing: 0.04em; text-shadow: 0 0 16px var(--pink); box-shadow: 0 0 26px -4px var(--pink), inset 0 0 16px -4px var(--pink); }
-.lp-shutter { position: absolute; inset: 0; pointer-events: none; background: url('/street/shutter.webp') bottom / cover; z-index: 1; transform: translateY(calc(-100% + 38px)); transition: transform 1.5s cubic-bezier(0.5, 0, 0.15, 1); }
+.lp-shutter { position: absolute; inset: 0; pointer-events: none; background: url('/street/shutter.webp') bottom / cover; z-index: 1; transform: translateY(-101%); transition: transform 1.5s cubic-bezier(0.5, 0, 0.15, 1); }
 /* The steel bar along the shutter's foot. */
 .lp-shutter::after { content: ''; position: absolute; inset: auto 0 0; height: 9px; background: linear-gradient(#efe6e8, #a9a0a6 35%, #6d656c 75%, #3a343a); }
 .lp-cta.is-shut .lp-shutter { transform: none; }
