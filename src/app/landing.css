@@ -980,16 +980,10 @@ html:has(.lp), body:has(> .lp) { height: auto; width: auto; overflow: visible; b
 .lp-glue { display: inline-block; max-width: 100%; }
 
 /* ---------- Juju, the mascot ---------- */
-/* Hero: a small wave beside the title (above it on phones). */
-.lp-hero-in { position: relative; }
-.lp-juju-wave { display: block; width: auto; height: 92px; margin: 0 auto 0.4rem; transform-origin: 50% 90%; animation: lp-juju-wave 3.2s ease-in-out infinite; filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.4)); }
-@keyframes lp-juju-wave { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-6deg); } }
-@media (min-width: 860px) {
-  .lp-juju-wave { position: absolute; top: 0.4rem; right: var(--gut); height: 150px; margin: 0; }
-}
-@media (min-width: 860px) and (max-width: 1180px) {
-  .lp-juju-wave { height: 110px; }
-}
+/* Hero: peeks in from the left edge of the screen, clear of the title. */
+.lp-juju-hero { position: absolute; z-index: 3; left: 0; top: clamp(150px, 22vw, 230px); width: clamp(46px, 6vw, 92px); height: auto; pointer-events: none; animation: lp-juju-in 0.8s cubic-bezier(0.3, 1.3, 0.5, 1) 0.9s both; }
+@keyframes lp-juju-in { from { transform: translateX(-105%); } to { transform: none; } }
+@media (max-width: 600px) { .lp-juju-hero { top: auto; bottom: 12%; width: 44px; } }
 
 /* Final CTA: peeks over the shop floor once the shutter is up, ducks when it comes down. */
 .lp-juju-peek { position: absolute; z-index: 0; bottom: 0; right: 9%; width: clamp(116px, 18vw, 220px); height: auto; pointer-events: none; transition: transform 0.7s cubic-bezier(0.3, 1.4, 0.5, 1) 1.1s; }
@@ -1001,6 +995,6 @@ html:has(.lp), body:has(> .lp) { height: auto; width: auto; overflow: visible; b
 .lp-juju-side.is-on { transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
-  .lp-juju-wave { animation: none; }
+  .lp-juju-hero { animation: none; }
   .lp-juju-peek, .lp-juju-side { transition: none; }
 }
