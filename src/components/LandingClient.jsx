@@ -172,7 +172,6 @@ export default function LandingClient() {
       <main id="top">
         <section className="lp-hero">
           <div className="lp-wrap lp-hero-in">
-            <Image className="lp-juju-wave" src="/brand/juju-lambai.webp" alt="" width={165} height={260} priority unoptimized />
             <h1 className="lp-hero-title">{tr('hero.title')}</h1>
             <h2 className="lp-hero-sub">{tr('hero.sub')}</h2>
             <div className="lp-hero-acts">
@@ -186,6 +185,7 @@ export default function LandingClient() {
             </div>
           </div>
           <HeroShowcase lang={lang} />
+          <Image className="lp-juju-hero" src="/brand/juju-tepi-kiri.webp" alt="" width={360} height={787} priority unoptimized />
         </section>
 
         <section className="lp-sec lp-work" id="work">
