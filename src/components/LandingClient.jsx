@@ -100,6 +100,19 @@ export default function LandingClient() {
     return () => io.disconnect();
   }, []);
   useEntrance(facadeRef, 'is-dark', 0.15);
+  // Juju leans in from the screen edge while the prices are on screen.
+  const priceRef = useRef(null);
+  const sideRef = useRef(null);
+  useEffect(() => {
+    const el = priceRef.current;
+    const cat = sideRef.current;
+    if (!el || !cat) return undefined;
+    const io = new IntersectionObserver(([entry]) => cat.classList.toggle('is-on', entry.isIntersecting), {
+      rootMargin: '-30% 0px -30% 0px',
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   const tier = useMemo(() => tierFor(feats), [feats]);
   const tr = useCallback((key) => t(lang, key), [lang]);
@@ -159,6 +172,7 @@ export default function LandingClient() {
       <main id="top">
         <section className="lp-hero">
           <div className="lp-wrap lp-hero-in">
+            <Image className="lp-juju-wave" src="/brand/juju-lambai.webp" alt="" width={165} height={260} priority unoptimized />
             <h1 className="lp-hero-title">{tr('hero.title')}</h1>
             <h2 className="lp-hero-sub">{tr('hero.sub')}</h2>
             <div className="lp-hero-acts">
@@ -199,7 +213,7 @@ export default function LandingClient() {
           </div>
         </section>
 
-        <section className="lp-sec lp-price" id="pricing">
+        <section className="lp-sec lp-price" id="pricing" ref={priceRef}>
           <div className="lp-wrap">
             <div className="lp-head">
               <h3>{tr('pk.title')}</h3>
@@ -330,6 +344,7 @@ export default function LandingClient() {
                   <FaWhatsapp />
                   <span>{tr('cta.button')}</span>
                 </a>
+                <Image className="lp-juju-peek" src="/brand/juju-intai.webp" alt="" width={640} height={270} unoptimized />
                 <div className="lp-shutter" aria-hidden="true" />
               </div>
               <Image className="lp-pillar" src="/street/pillar.webp" alt="" width={240} height={1057} unoptimized />
@@ -339,6 +354,8 @@ export default function LandingClient() {
           </div>
         </section>
       </main>
+
+      <Image ref={sideRef} className="lp-juju-side" src="/brand/juju-tepi.webp" alt="" width={360} height={787} unoptimized />
 
       <footer className="lp-foot">
         <div className="lp-wrap lp-foot-in">
