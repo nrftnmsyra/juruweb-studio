@@ -68,14 +68,18 @@ export default function TemplatePicker() {
           </a>
         </div>
 
-        {/* All three cards share the stage: the chosen one stands in front, the other two wait
-            behind and come forward when tapped. The radios do the same job for keyboards. */}
+        {/* All the cards share the stage: the chosen one stands in front, its neighbours wait
+            either side and come forward when tapped, the rest hide behind. The radios do the
+            same job for keyboards. */}
         <div className="kd-stage">
           {TEMPLATES.map((t, i) => {
-            const place = (i - TEMPLATES.indexOf(tpl) + TEMPLATES.length) % TEMPLATES.length;
+            const n = TEMPLATES.length;
+            const step = (i - TEMPLATES.indexOf(tpl) + n) % n;
+            // 0 front, 1 to the right, 2 to the left, 3 hidden behind.
+            const place = step === 0 ? 0 : step === 1 ? 1 : step === n - 1 ? 2 : 3;
             const front = place === 0;
             return (
-              <div key={t.id} className={`kd-card kd-card--${place}`} onClick={front ? undefined : () => setTplId(t.id)}>
+              <div key={t.id} className={`kd-card kd-card--${place}`} onClick={front || place === 3 ? undefined : () => setTplId(t.id)}>
                 {t.colours.map((c) => {
                   const on = c.id === picked[t.id];
                   return (

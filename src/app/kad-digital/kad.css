@@ -184,13 +184,14 @@ html:has(.kd), body:has(> .kd) { height: auto; width: auto; overflow: visible; b
   border-radius: 14px;
   overflow: hidden;
   box-shadow: 0 34px 60px -26px rgba(27, 6, 32, 0.6);
-  transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.4s ease;
 }
 .kd-card--0 { z-index: 3; }
 .kd-card--1 { z-index: 2; transform: translateX(46%) rotate(8deg) scale(0.84); cursor: pointer; }
 .kd-card--2 { z-index: 1; transform: translateX(-46%) rotate(-8deg) scale(0.84); cursor: pointer; }
 .kd-card--1:hover { transform: translateX(52%) rotate(9deg) scale(0.86); }
 .kd-card--2:hover { transform: translateX(-52%) rotate(-9deg) scale(0.86); }
+.kd-card--3 { z-index: 0; opacity: 0; transform: scale(0.8); pointer-events: none; }
 .kd-card img { grid-area: 1 / 1; width: 100%; opacity: 0; transition: opacity 0.5s ease; }
 .kd-card img.is-on { opacity: 1; }
 @media (max-width: 859px) {

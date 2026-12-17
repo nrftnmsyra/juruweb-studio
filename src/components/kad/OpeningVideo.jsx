@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 
-/** The envelope opening on loop. Stays on the still poster when motion is turned off. */
+/** The ribbon-and-doors opening on loop. Stays on the still poster when motion is turned off. */
 export default function OpeningVideo() {
   const ref = useRef(null);
   useEffect(() => {
@@ -12,15 +12,15 @@ export default function OpeningVideo() {
   return (
     <video
       ref={ref}
-      src="/kad-digital/buka-sampul.mp4"
-      poster="/kad-digital/buka-sampul.webp"
+      src="/kad-digital/buka-reben.mp4"
+      poster="/kad-digital/buka-reben.webp"
       width={720}
       height={1280}
       muted
       loop
       playsInline
       preload="metadata"
-      aria-label="Contoh kad digital: sampul dibuka dan kad jemputan Irdina & Naim keluar"
+      aria-label="Contoh kad digital: reben dibuka, pintu gingham terbuka dan kad jemputan Sofea & Haris keluar"
     />
   );
 }

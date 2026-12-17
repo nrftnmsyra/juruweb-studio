@@ -67,6 +67,16 @@ export const BOARD_PRICE = 20;
 // `bg` tints the picker section, `dot` is the swatch. Images: /kad-digital/<id>-<colour>.webp
 export const TEMPLATES = [
   {
+    id: 'loket',
+    name: 'Loket',
+    colours: [
+      { id: 'biru', name: 'Biru gingham', dot: '#a9c5ea', bg: '#dce8f6' },
+      { id: 'pink', name: 'Pink gingham', dot: '#eeb3c4', bg: '#f8dee6' },
+      { id: 'sage', name: 'Sage gingham', dot: '#bcd0a8', bg: '#e1ead6' },
+      { id: 'ungu', name: 'Ungu gingham', dot: '#c7b4ec', bg: '#e8e0f8' },
+    ],
+  },
+  {
     id: 'lace',
     name: 'Lace',
     colours: [
