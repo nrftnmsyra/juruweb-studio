@@ -185,7 +185,7 @@ export default function LandingClient() {
             </div>
           </div>
           <HeroShowcase lang={lang} />
-          <Image className="lp-juju-hero" src="/brand/juju-tepi-kiri.webp" alt="" width={360} height={787} priority unoptimized />
+          <Image className="lp-juju-hero" src="/brand/juju-tepi-kiri.webp" alt="" width={360} height={839} priority unoptimized />
         </section>
 
         <section className="lp-sec lp-work" id="work">
@@ -344,7 +344,7 @@ export default function LandingClient() {
                   <FaWhatsapp />
                   <span>{tr('cta.button')}</span>
                 </a>
-                <Image className="lp-juju-peek" src="/brand/juju-intai.webp" alt="" width={640} height={270} unoptimized />
+                <Image className="lp-juju-peek" src="/brand/juju-intai.webp" alt="" width={640} height={263} unoptimized />
                 <div className="lp-shutter" aria-hidden="true" />
               </div>
               <Image className="lp-pillar" src="/street/pillar.webp" alt="" width={240} height={1057} unoptimized />
@@ -355,7 +355,7 @@ export default function LandingClient() {
         </section>
       </main>
 
-      <Image ref={sideRef} className="lp-juju-side" src="/brand/juju-tepi.webp" alt="" width={360} height={787} unoptimized />
+      <Image ref={sideRef} className="lp-juju-side" src="/brand/juju-tepi.webp" alt="" width={360} height={839} unoptimized />
 
       <footer className="lp-foot">
         <div className="lp-wrap lp-foot-in">
