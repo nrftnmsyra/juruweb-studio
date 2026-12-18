@@ -77,16 +77,6 @@ export const TEMPLATES = [
     ],
   },
   {
-    id: 'bunga',
-    name: 'Bunga',
-    colours: [
-      { id: 'pink', name: 'Pink', dot: '#f2b7c6', bg: '#fbe2e9' },
-      { id: 'peach', name: 'Peach', dot: '#f0cfa6', bg: '#fbeedd' },
-      { id: 'ungu', name: 'Ungu', dot: '#d9b2ec', bg: '#f1e4f8' },
-      { id: 'biru', name: 'Biru', dot: '#aebfef', bg: '#e2e8fa' },
-    ],
-  },
-  {
     id: 'langit',
     name: 'Langit',
     colours: [
