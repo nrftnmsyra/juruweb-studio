@@ -2,11 +2,10 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Outfit } from 'next/font/google';
 import { FaWhatsapp } from 'react-icons/fa';
-import { MdAutoAwesome, MdCheckCircle, MdLocalOffer, MdPalette } from 'react-icons/md';
+import { MdAutoAwesome, MdCheckCircle, MdHowToReg, MdLocalOffer, MdPalette, MdSend } from 'react-icons/md';
 import { BOARD_PRICE, PACKAGES, orderLink } from '@/lib/kadDigital';
 import TemplatePicker from '@/components/kad/TemplatePicker';
 import OpeningVideo from '@/components/kad/OpeningVideo';
-import Petals from '@/components/kad/Petals';
 import RsvpLive from '@/components/kad/RsvpLive';
 import './kad.css';
 
@@ -23,7 +22,7 @@ export const metadata = {
   twitter: { card: 'summary_large_image', title, description },
 };
 
-export const viewport = { themeColor: '#ffffff' };
+export const viewport = { themeColor: '#f6f2f7' };
 
 const STEPS = [
   ['Pilih pakej', 'WhatsApp kami pakej dan design yang korang nak.'],
@@ -40,7 +39,7 @@ export default function KadDigitalPage() {
   return (
     <div className={`kd ${outfit.variable}`} lang="ms">
       <header className="kd-nav">
-        <div className="kd-wrap kd-nav-in">
+        <div className="kd-glass kd-nav-in">
           <Link href="/" className="kd-logo">
             <Image src="/dark-bg-logo.png" alt="Juruweb Studio" width={1597} height={469} sizes="140px" loading="eager" />
           </Link>
@@ -58,15 +57,12 @@ export default function KadDigitalPage() {
 
       <main>
         <section className="kd-hero">
-          <picture>
-            <source media="(max-width: 859px)" srcSet="/kad-digital/gerbang-tegak.webp" width={1024} height={1536} />
-            {/* Plain <img>: next/image can't switch to a different crop by screen size. */}
-            <img className="kd-arch" src="/kad-digital/gerbang.webp" alt="" width={1792} height={1024} fetchPriority="high" />
-          </picture>
-          <Petals />
-          <div className="kd-hero-in">
+          <div className="kd-wrap kd-hero-in">
             <div className="kd-hero-say">
-              <h1>Kad kahwin digital dari RM{kad.price}</h1>
+              <p className="kd-eyebrow">Kad kahwin digital</p>
+              <h1>
+                Kad jemputan cantik, siap share dari <em>RM{kad.price}</em>
+              </h1>
               <p className="kd-lead">
                 Pilih design, tukar warna, letak nama korang. Dah siap, share je kat group WhatsApp family.
               </p>
@@ -81,20 +77,33 @@ export default function KadDigitalPage() {
                 </a>
               </div>
             </div>
-            <div className="kd-phone">
-              <OpeningVideo />
+            <div className="kd-glass kd-hero-show">
+              <div className="kd-phone">
+                <OpeningVideo />
+              </div>
+              <p className="kd-glass kd-tag kd-tag--a">
+                <MdSend aria-hidden="true" />
+                Share terus kat WhatsApp
+              </p>
+              <p className="kd-glass kd-tag kd-tag--b">
+                <MdHowToReg aria-hidden="true" />
+                RSVP online
+              </p>
             </div>
           </div>
         </section>
 
         <TemplatePicker />
 
-        <section className="kd-pkgs" id="pakej">
+        <section className="kd-sec kd-pkgs" id="pakej">
           <div className="kd-wrap">
-          <h2>Pilih pakej korang</h2>
+          <div className="kd-head">
+            <h2>Pilih pakej korang</h2>
+            <p className="kd-lead">Semua pakej boleh tukar warna dan letak nama, tarikh dan tempat majlis korang.</p>
+          </div>
           <div className="kd-pkg-grid">
           {PACKAGES.map((p) => (
-            <article className="kd-pkg" key={p.id} style={{ '--tint': p.tint }}>
+            <article className="kd-glass kd-pkg" key={p.id}>
               <Image src={p.img} alt={p.alt} width={1536} height={1920} sizes="(max-width: 959px) min(92vw, 520px), 400px" />
               <div className="kd-pkg-top">
                 <p className="kd-pkg-kind">{p.kind}</p>
@@ -135,35 +144,40 @@ export default function KadDigitalPage() {
           </div>
         </section>
 
-        <section className="kd-board" id="welcome-board">
-          <Image
-            src="/kad-digital/board-pelamin.webp"
-            alt="Welcome board pink atas easel emas depan pelamin, dengan bunga ros dan lilin"
-            width={2304}
-            height={1536}
-            sizes="(max-width: 859px) 160vw, 100vw"
-          />
-          <div className="kd-board-say">
-            <h2>Tambah welcome board, RM{BOARD_PRICE} je</h2>
-            <p className="kd-lead">Design yang sama dengan kad korang, untuk sambut tetamu kat pintu masuk dewan.</p>
-            <dl className="kd-sums">
-              {[kad, rsvp].map((p) => (
-                <div key={p.id}>
-                  <dt>{p.name} &amp; welcome board</dt>
-                  <dd>RM{p.price + BOARD_PRICE}</dd>
-                </div>
-              ))}
-              <div>
-                <dt>{penuh.name}</dt>
-                <dd>Dah termasuk</dd>
+        <section className="kd-sec kd-board" id="welcome-board">
+          <div className="kd-wrap">
+            <div className="kd-glass kd-board-in">
+              <Image
+                src="/kad-digital/board-pelamin.webp"
+                alt="Welcome board pink atas easel emas depan pelamin, dengan bunga ros dan lilin"
+                width={2304}
+                height={1536}
+                sizes="(max-width: 859px) 94vw, 640px"
+              />
+              <div className="kd-board-say">
+                <h2>Tambah welcome board, RM{BOARD_PRICE} je</h2>
+                <p className="kd-lead">Design yang sama dengan kad korang, untuk sambut tetamu kat pintu masuk dewan.</p>
+                <dl className="kd-sums">
+                  {[kad, rsvp].map((p) => (
+                    <div key={p.id}>
+                      <dt>{p.name} &amp; welcome board</dt>
+                      <dd>RM{p.price + BOARD_PRICE}</dd>
+                    </div>
+                  ))}
+                  <div>
+                    <dt>{penuh.name}</dt>
+                    <dd>Dah termasuk</dd>
+                  </div>
+                </dl>
+                <p className="kd-note">Harga ni untuk design. Kos print tak termasuk.</p>
               </div>
-            </dl>
-            <p className="kd-note">Harga ni untuk design. Kos print tak termasuk.</p>
+            </div>
           </div>
         </section>
 
-        <section className="kd-rsvp" id="rsvp">
-          <div className="kd-wrap kd-rsvp-in">
+        <section className="kd-sec kd-rsvp" id="rsvp">
+          <div className="kd-wrap">
+          <div className="kd-glass kd-panel kd-rsvp-in">
             <div>
               <h2>Tak payah kira tetamu satu-satu</h2>
               <p className="kd-lead">
@@ -175,16 +189,15 @@ export default function KadDigitalPage() {
             </div>
             <RsvpLive />
           </div>
+          </div>
         </section>
 
-        <section className="kd-how" id="cara">
-          <Image className="kd-bloom" src="/kad-digital/bunga.webp" alt="" width={768} height={688} sizes="420px" />
-          <Image className="kd-bloom kd-bloom--r" src="/kad-digital/bunga.webp" alt="" width={768} height={688} sizes="420px" />
+        <section className="kd-sec kd-how" id="cara">
           <div className="kd-wrap">
-            <h2>Cara tempah</h2>
+            <h2 className="kd-head">Cara tempah</h2>
             <ol>
               {STEPS.map(([h, p]) => (
-                <li key={h}>
+                <li key={h} className="kd-glass">
                   <h3>{h}</h3>
                   <p>{p}</p>
                 </li>
@@ -193,16 +206,18 @@ export default function KadDigitalPage() {
           </div>
         </section>
 
-        <section className="kd-end">
+        <section className="kd-sec kd-end">
           <div className="kd-wrap">
+          <div className="kd-glass kd-panel">
             <h2>Korang fokus majlis, bab kad biar kami settle</h2>
             <p className="kd-lead">Nak tengok contoh lain dulu? Boleh je, tanya kami.</p>
             <a className="kd-btn kd-btn--wa" href={ask} {...ext}>
               <FaWhatsapp aria-hidden="true" />
               WhatsApp Kami
             </a>
+            <Image className="kd-juju" src="/brand/juju-intai.webp" alt="" width={640} height={263} sizes="260px" />
           </div>
-          <Image className="kd-juju" src="/brand/juju-intai.webp" alt="" width={640} height={263} sizes="320px" />
+          </div>
         </section>
       </main>
 
