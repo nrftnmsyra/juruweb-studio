@@ -146,7 +146,7 @@ export default function KadDigitalPage() {
 
         <section className="kd-sec kd-board" id="welcome-board">
           <div className="kd-wrap">
-            <div className="kd-glass kd-board-in">
+            <div className="kd-board-in">
               <Image
                 src="/kad-digital/board-pelamin.webp"
                 alt="Welcome board pink atas easel emas depan pelamin, dengan bunga ros dan lilin"

@@ -21,7 +21,7 @@ export default function TemplatePicker() {
   return (
     <section className="kd-sec kd-pick" id="template">
       <div className="kd-wrap">
-      <div className="kd-glass kd-panel kd-pick-in">
+      <div className="kd-pick-in">
         <div className="kd-pick-say">
           <h2>Cuba tukar warna</h2>
           <p className="kd-lead">
