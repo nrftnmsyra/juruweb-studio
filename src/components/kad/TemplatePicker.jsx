@@ -8,7 +8,7 @@ import { TEMPLATES, PACKAGES, orderLink } from '@/lib/kadDigital';
 
 const src = (t, c) => `/kad-digital/${t.id}-${c.id}.webp`;
 
-/** Choose a template and a colour; the cards and the whole section change with it. */
+/** Choose a template and a colour; the cards and the glow behind them change with it. */
 export default function TemplatePicker() {
   const [tplId, setTplId] = useState(TEMPLATES[0].id);
   // Each template remembers its own colour, so flicking between them loses nothing.
@@ -19,8 +19,9 @@ export default function TemplatePicker() {
   const colour = colourOf(tpl);
 
   return (
-    <section className="kd-pick" id="template" style={{ '--tint': colour.bg }}>
-      <div className="kd-wrap kd-pick-in">
+    <section className="kd-sec kd-pick" id="template">
+      <div className="kd-wrap">
+      <div className="kd-glass kd-panel kd-pick-in">
         <div className="kd-pick-say">
           <h2>Cuba tukar warna</h2>
           <p className="kd-lead">
@@ -71,7 +72,7 @@ export default function TemplatePicker() {
         {/* All the cards share the stage: the chosen one stands in front, its neighbours wait
             either side and come forward when tapped, the rest hide behind. The radios do the
             same job for keyboards. */}
-        <div className="kd-stage">
+        <div className="kd-stage" style={{ '--tint': colour.bg }}>
           {TEMPLATES.map((t, i) => {
             const n = TEMPLATES.length;
             const step = (i - TEMPLATES.indexOf(tpl) + n) % n;
@@ -99,6 +100,7 @@ export default function TemplatePicker() {
             );
           })}
         </div>
+      </div>
       </div>
     </section>
   );
