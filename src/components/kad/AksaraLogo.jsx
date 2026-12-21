@@ -38,7 +38,7 @@ export default function AksaraLogo({ onDark = false }) {
             <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 -1.2 0 0 1.15" />
           </filter>
           <mask id={`${id}-letters`} maskUnits="userSpaceOnUse" x="124" y="326" width="1288" height="346">
-            <image href="/kad-digital/aksara.png" width="1536" height="1024" filter={paint('ink')} />
+            <image href="/kad-digital/aksara-letters.webp" x="124" y="326" width="1288" height="346" filter={paint('ink')} />
           </mask>
           <linearGradient id={`${id}-metal`} x1="0" y1="0" x2=".08" y2="1">
             {colours.map((colour, i) => (
