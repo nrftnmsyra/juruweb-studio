@@ -1,0 +1,567 @@
+@font-face {
+  font-family: 'Lace Serif';
+  src: url('/kad-digital/cormorant-garamond-latin-500-normal.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Lace Serif';
+  src: url('/kad-digital/cormorant-garamond-latin-500-italic.woff2') format('woff2');
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Kad Poppins';
+  src: url('/kad-digital/poppins-latin-500-normal.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Kad Quicksand';
+  src: url('/kad-digital/quicksand-latin-600-normal.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Kad Quicksand';
+  src: url('/kad-digital/quicksand-latin-700-normal.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Kad Kalam';
+  src: url('/kad-digital/kalam-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Kad Pinyon';
+  src: url('/kad-digital/pinyon-script-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Kad Meow';
+  src: url('/kad-digital/meow-script-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Kad Ruqaa';
+  src: url('/kad-digital/aref-ruqaa-arabic-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+/* The Lace video's type: serif for titles, script for names, hand for wishes, plain for facts. */
+.kd-demo {
+  --plain: 'Kad Quicksand', var(--sans);
+  --hand: 'Kad Kalam', var(--sans);
+  --script: 'Kad Pinyon', var(--lace-font);
+  --ui: 'Kad Poppins', var(--sans);
+  --lace-font: 'Lace Serif', Georgia, serif;
+  --ink: #4d4134;
+  --accent: #8a5f2c;
+  --button: #7d5630;
+  --button-soft: #f7f0e0;
+  --line: #8a724d45;
+  --paper: #ece4d3;
+  --gold: #775823;
+  --bar: calc(86px + env(safe-area-inset-bottom));
+  --page: calc(100svh - var(--bar));
+  --sheet: clamp(420px, 56svh, 480px);
+  background: radial-gradient(ellipse at top, #f8f3e6, #d3c5aa 95%);
+  height: 100vh;
+  overflow-wrap: anywhere;
+  font: 600 .95rem/1.5 var(--plain);
+  font-variant-numeric: lining-nums;
+}
+.kd.kd-demo :is(button, nav a) { font-weight: 500; }
+.kd.kd-demo :is(label, legend) { font-weight: 600; }
+.kd.kd-demo .invite-controls button { border-radius: 50%; }
+.invite-hand { font: 400 1.04rem/1.45 var(--hand); text-wrap: balance; }
+.kd-demo header, .kd-demo header > a, .invite-next, .invite-inline { display: flex; align-items: center; gap: 8px; }
+.kd-demo header {
+  position: absolute; z-index: 30; inset: 0 0 auto; margin: auto; width: min(100%, var(--sheet)); height: 56px; padding-inline: 12px;
+  font: 500 .8rem/1.2 var(--ui);
+}
+.kd-demo:not(:has([data-opening=false])) header { opacity: 0; visibility: hidden; transition: .4s; }
+.kd-demo .kd-languages { margin-left: auto; color: var(--ink); border: none; background: transparent; }
+.kd-demo .kd-languages a { min-width: 33px; height: 30px; }
+.kd-demo .kd-languages a[aria-current] { background: #fffdf6d9; box-shadow: 0 2px 4px #3c2d1e26; }
+.kd.kd-demo::after { content: none; }
+/* The document itself never scrolls. Phones resize the window while a document scrolls (the address bar
+   slides away), which made the backdrop jump; scrolling in here keeps the window still. */
+html:has(.kd-demo) { overflow: hidden; }
+.invite-scroll {
+  position: fixed; inset: 0; z-index: 1; overflow: hidden auto; overscroll-behavior: contain;
+  scroll-behavior: smooth; scrollbar-width: none; outline: none;
+}
+.invite-paper { width: min(100%, var(--sheet)); overflow-x: clip; margin: auto; position: relative; container-type: inline-size; }
+
+/* The backdrop never scrolls: paper, roses and beading are pinned to the screen and only the
+   content moves. .invite-edges repeats the frame above the content, masked to its top and bottom,
+   so text dissolves into the paper before it reaches the roses. */
+.invite-stage {
+  position: fixed; inset: 0; margin: auto; width: min(100%, var(--sheet)); overflow: hidden; pointer-events: none;
+  container-type: size; background: var(--paper); box-shadow: 0 0 72px #3c2d1e29; z-index: -1; transform: translateZ(0);
+}
+.stage-frame, .stage-silk { position: absolute; inset: 0; }
+/* Flowers grow in from the top and bottom edges; between them the paper is blurred, so text sits on calm ground. */
+.stage-frame {
+  background: url('/kad-digital/lace-top.webp') 50% -9cqw / 113% auto no-repeat, url('/kad-digital/lace-bottom.webp') 50% calc(100% + 13cqw) / 113% auto no-repeat,
+    url('/kad-digital/lace-soft.webp') center / 100% 100%;
+}
+.stage-silk { background: url('/kad-digital/lace-silk.webp') center / cover; opacity: 0; transition: opacity .7s; }
+.invite-stage[data-scene=galeri] .stage-silk { opacity: 1; }
+.invite-edges { z-index: 2; background: none; box-shadow: none; }
+.invite-edges > div { position: absolute; inset: 0; background: var(--paper); transition: opacity .5s; }
+.invite-edges > div:first-child { mask-image: linear-gradient(black 10cqw, transparent 21cqw); }
+.invite-edges > div:last-child { mask-image: linear-gradient(0deg, black calc(var(--bar) + 3cqw), transparent calc(var(--bar) + 13cqw)); }
+.invite-edges[data-scene=galeri] > div, .invite-edges[data-scene=majlis] > div:last-child { opacity: 0; }
+
+.invite-cover { position: relative; height: 100svh; min-height: 520px; overflow: hidden; }
+.cover-text { position: absolute; left: 0; width: 100%; height: auto; top: max(16cqw, calc((100svh - 49cqw - 98.6cqw) * .55 + 4cqw)); }
+.cover-hands { position: absolute; left: 0; bottom: 0; width: 100%; height: auto; }
+.invite-cover[data-opened=false] > * { opacity: 0; }
+/* Opening: the sealed envelope from the Lace video, sized from the page itself. */
+.kd.kd-demo .invite-opening {
+  --tucked: calc(38cqh - 27.5cqw);
+  display: block; pointer-events: auto; z-index: 20; touch-action: none; height: 100%;
+  background: url('/kad-digital/lace-silk.webp') center / cover;
+}
+.kd-demo .invite-opening:focus-visible { outline-offset: -5px; border-radius: 0; }
+.invite-opening span, .invite-opening i, .envelope-seal { position: absolute; }
+.envelope-back, .envelope-front, .envelope-flap { left: 7.5cqw; top: calc(50cqh - 29.5cqw); width: 85cqw; height: 59cqw; }
+.envelope-back, .envelope-front i, .envelope-flap i { background: url('/kad-digital/lace-envelope.webp') center / 100cqw auto; }
+.envelope-back { filter: brightness(.8) sepia(.18); }
+.envelope-clip { inset: 0; clip-path: inset(0 0 calc(50cqh - 29cqw) 0); }
+.envelope-card { inset: 0; background: var(--paper); box-shadow: 0 6px 24px #503c1e59; transform: translateY(var(--tucked)) scale(.76); will-change: transform; }
+.envelope-front { filter: drop-shadow(0 2px 2px #5a411e4d) drop-shadow(0 10px 13px #503c1e59); }
+.envelope-front i { inset: 0; }
+.envelope-front i:nth-child(1) { clip-path: polygon(0 0, 52% 56%, 0 100%); filter: brightness(.965); }
+.envelope-front i:nth-child(2) { clip-path: polygon(100% 0, 48% 56%, 100% 100%); filter: brightness(.95); }
+.envelope-front i:nth-child(3) { clip-path: polygon(0 100%, 46% 50%, 50% 47%, 54% 50%, 100% 100%); }
+.envelope-flap { height: 37cqw; transform-origin: top; filter: drop-shadow(0 3px 3px #5a411e66); }
+.envelope-flap i { inset: 0; clip-path: polygon(0 0, 100% 0, 54% 96%, 50% 100%, 46% 96%); }
+.kd-demo .envelope-seal {
+  z-index: 2; width: 24cqw; height: 24cqw; left: 38cqw; top: calc(50cqh - 7cqw);
+  filter: sepia(1) saturate(1.5) hue-rotate(-8deg) brightness(.92) drop-shadow(0 3px 4px #5a3c1466);
+}
+.kd-demo .invite-next {
+  position: absolute; left: 50%; bottom: 16px; translate: -50%; width: 46px; height: 46px; justify-content: center;
+  color: var(--button); font-size: 30px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .invite-opening[data-opening=false] .envelope-seal { animation: seal-breathe 2.8s ease-in-out infinite; }
+  .invite-opening[data-opening=true] .envelope-seal { animation: seal-lift .4s ease-out both; }
+  .invite-opening[data-opening=true] .envelope-flap { animation: flap-open .75s cubic-bezier(.65,0,.35,1) .3s both, envelope-drop .95s cubic-bezier(.65,0,.35,1) 1.75s forwards; }
+  .invite-opening[data-opening=true] :is(.envelope-back, .envelope-front) { animation: envelope-drop .95s cubic-bezier(.65,0,.35,1) 1.75s both; }
+  .invite-opening[data-opening=true] .envelope-clip { animation: card-unclip .95s cubic-bezier(.65,0,.35,1) 1.75s both; }
+  .invite-opening[data-opening=true] .envelope-card { animation: card-rise .9s cubic-bezier(.65,0,.35,1) .9s both, card-grow .95s cubic-bezier(.65,0,.35,1) 1.8s forwards; }
+  .invite-cover[data-opened=true] .cover-text { animation: arrive 1s ease-out both; }
+  .invite-cover[data-opened=true] .cover-hands { animation: arrive 1s ease-out .35s both; }
+  .invite-cover[data-opened=true] .invite-next { animation: fade-in .6s ease-out 1.2s both; }
+  .invite-next svg { animation: nudge 1.8s ease-in-out infinite; }
+}
+.invite-panel [data-reveal=wait] { opacity: 0; }
+.invite-panel [data-reveal=in] { animation: rise 1.2s cubic-bezier(.2,.7,.2,1) calc(var(--turn) * 110ms) backwards; }
+.invite-panel .keepsakes[data-reveal=in] { animation: none; }
+.keepsakes[data-reveal=in] > * { animation: gather 1.5s cubic-bezier(.16,.84,.3,1) calc(var(--turn) * 75ms) backwards; }
+.bingo > [data-reveal=in] { animation-name: pop-in; }
+@keyframes rise { from { opacity: 0; translate: 0 34px; } }
+@keyframes gather {
+  from { opacity: 0; scale: .7; rotate: var(--spin); translate: var(--from-x) var(--from-y); }
+  35% { opacity: 1; }
+}
+@keyframes pop-in { from { opacity: 0; scale: .8; } }
+/* The cover sinks back as the first page rises over it. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .invite-cover { animation: sink linear both; animation-timeline: view(); animation-range: exit 0% exit 80%; }
+  }
+}
+@keyframes sink { to { opacity: 0; scale: .92; } }
+@keyframes seal-breathe { 50% { transform: scale(1.05); } }
+@keyframes seal-lift { from { visibility: visible; } to { visibility: visible; opacity: 0; transform: scale(1.2); } }
+@keyframes flap-open {
+  0% { visibility: visible; transform: perspective(170cqw) rotateX(0); z-index: 1; }
+  50% { z-index: 1; } 51% { z-index: -1; }
+  100% { visibility: visible; transform: perspective(170cqw) rotateX(180deg); z-index: -1; }
+}
+@keyframes envelope-drop { from { visibility: visible; translate: 0 0; } to { visibility: visible; translate: 0 110cqh; } }
+@keyframes card-unclip { from { clip-path: inset(0 0 calc(50cqh - 29cqw) 0); } to { clip-path: inset(0 0 -110cqh 0); } }
+@keyframes card-rise { from { transform: translateY(var(--tucked)) scale(.76); } to { transform: translateY(calc(var(--tucked) - 46cqw)) scale(.76); } }
+@keyframes card-grow { from { transform: translateY(calc(var(--tucked) - 46cqw)) scale(.76); } to { transform: none; } }
+@keyframes arrive { from { opacity: 0; transform: translateY(18px); } }
+@keyframes nudge { 50% { transform: translateY(4px); } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+.kd.kd-demo .invite-music {
+  position: fixed; z-index: 10; top: calc(12px + env(safe-area-inset-top)); right: max(12px, calc(50vw - var(--sheet) / 2 + 12px));
+  display: grid; place-items: center; width: 42px; height: 42px; color: var(--accent); font-size: 14px; opacity: .6; transition: opacity .2s;
+}
+.kd.kd-demo .invite-music::before { content: ''; position: absolute; inset: 7px; z-index: -1; border-radius: 50%; background: #fffdf680; }
+.kd.kd-demo .invite-music:is(:hover, :focus-visible) { opacity: 1; }
+.kd.kd-demo .invite-music[hidden] { display: none; }
+.wish-avatar {
+  flex: none; width: 46px; height: 46px; border-radius: 50%; object-fit: cover; display: grid; place-items: center;
+  background: var(--button); color: #fff; font: 500 1.4rem/1 var(--lace-font); box-shadow: 0 0 0 2px #fffdf6, 0 0 0 3px #a37a45;
+}
+.wish-photo { display: flex; align-items: center; gap: 13px; }
+.wish-photo .invite-inline { flex: 1; }
+.wish-popup {
+  position: fixed; z-index: 9; inset: auto 0 calc(var(--bar) + 2px); margin: auto; width: min(calc(100% - 24px), var(--sheet) - 24px);
+  display: grid; gap: 7px; pointer-events: none; transition: opacity .3s;
+}
+.wish-popup > div { min-height: 42px; width: min(54%, 205px); }
+.wish-popup > div:last-child { justify-self: end; }
+.wish-popup[data-active=false] { opacity: 0; }
+.wish-bubble {
+  display: flex; align-items: center; gap: 7px; min-height: 42px; padding: 5px 10px 5px 7px; border-radius: 13px; border: 1px solid #ffffffd9;
+  background: linear-gradient(135deg, #ffffffd1, #ffffff96); -webkit-backdrop-filter: blur(14px) saturate(1.5); backdrop-filter: blur(14px) saturate(1.5);
+  box-shadow: inset 0 1px 0 #fff, 0 6px 18px #3c2d1e2b;
+  animation: wish-pass 9s cubic-bezier(.2,.8,.2,1) both;
+}
+.wish-popup > div:last-child > [data-first=true] { animation-delay: 4.5s; }
+.wish-popup[data-active=false] .wish-bubble { animation-play-state: paused; }
+.wish-bubble .wish-avatar { width: 26px; height: 26px; font-size: .85rem; box-shadow: 0 0 0 1px #fffdf6, 0 0 0 2px #a37a45; }
+.wish-bubble p { min-width: 0; }
+.wish-bubble strong { display: block; color: var(--gold); font: 700 .64rem/1.2 var(--plain); }
+.wish-bubble p span { font: 400 .68rem/1.2 var(--hand); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+@keyframes wish-pass {
+  0%, 4% { visibility: hidden; opacity: 0; transform: translateY(24px) scale(.96); }
+  12%, 90% { visibility: visible; opacity: 1; transform: none; }
+  97%, 100% { visibility: hidden; opacity: 0; transform: translateY(12px); }
+}
+@keyframes wish-pass-still { 0%, 4%, 97%, 100% { visibility: hidden; opacity: 0; } 5%, 96% { visibility: visible; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .wish-bubble { animation-name: wish-pass-still; } }
+.invite-bar {
+  position: fixed; inset: auto 0 calc(13px + env(safe-area-inset-bottom)); margin: auto; z-index: 10;
+  width: min(calc(100% - 20px), var(--sheet)); display: grid;
+  grid-template-columns: repeat(5,minmax(0,1fr)); gap: 5px;
+  padding: 5px 8px; border-radius: 26px; border: 1px solid #ffffffb3;
+  background: linear-gradient(#ffffff94, #faf3e370); backdrop-filter: blur(12px) saturate(1.6);
+  box-shadow: 0 10px 30px #3c2d1e2e; transition: opacity .35s, transform .35s, visibility .35s;
+}
+.invite-bar[inert] { visibility: hidden; opacity: 0; transform: translateY(24px); }
+.kd-demo .invite-action, .invite-dialog a,
+.invite-controls button, .invite-inline button {
+  background: var(--button-soft) border-box; color: var(--ink); border: 1px solid #8a724d3d;
+  font-family: var(--ui); font-weight: 500; transition: filter .18s;
+}
+.kd-demo .invite-action, .kd-demo .invite-dialog a {
+  background: var(--button) border-box; color: #fff; border-color: transparent;
+}
+.invite-dialog a svg { font-size: 1.35em; }
+/* Google Maps' own blue, with its official pin on a white disc so every colour of it shows. */
+.kd-demo .invite-dialog a.invite-maps { background: #1a73e8; }
+/* Waze's own cyan is too light for white text, so its label is dark. */
+.kd-demo .invite-dialog a.invite-waze { background: #33ccff; color: #0c2c3a; }
+.invite-waze svg { box-sizing: content-box; padding: 4px; border-radius: 50%; background: #fff; color: #0c2c3a; margin-block: -4px; }
+.invite-maps img { box-sizing: content-box; padding: 4px 7px; border-radius: 50%; background: #fff; margin-block: -4px; }
+.kd-demo .invite-bar button {
+  display: grid; justify-items: center; align-content: center; gap: 4px;
+  min-height: 54px; border-radius: 18px; font: 500 clamp(.6rem, 2.85vw, .74rem)/1.1 var(--ui);
+}
+.invite-bar svg { font-size: 23px; color: var(--accent); }
+@media (hover: hover) {
+  .kd-demo button:not(:disabled):hover, .invite-dialog a:hover { filter: brightness(1.05); }
+}
+.kd-demo button:enabled:active, .kd-demo .invite-dialog a:active { filter: brightness(.94); }
+.invite-panel {
+  position: relative; min-height: var(--page); padding: 20cqw 13.5cqw 18cqw; text-align: center;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.kd-demo :is(h1,h2,h3) { font: 500 1.5rem/1.2 var(--lace-font); text-transform: uppercase; letter-spacing: .09em; }
+.kd-demo .invite-panel h2 { font-size: clamp(1.26rem, 5.6vw, 1.55rem); margin-bottom: 14px; }
+.kd-demo .invite-panel:not(.invite-gallery) h2::after, .invite-when::before {
+  content: ''; display: block; height: 24px; margin-top: 8px;
+  background: url('/kad-digital/lace-ring.webp') center / auto 22px no-repeat,
+    linear-gradient(90deg, transparent, #a98a58) calc(50% - 57px) / 66px 1px no-repeat,
+    linear-gradient(270deg, transparent, #a98a58) calc(50% + 57px) / 66px 1px no-repeat;
+}
+.invite-salam { font: 400 clamp(1.45rem, 7vw, 1.8rem)/1.5 'Kad Ruqaa', serif; }
+.invite-host { margin: 12px 0; color: var(--gold); font-weight: 700; line-height: 1.45; letter-spacing: .06em; text-transform: uppercase; }
+.kd-demo .invite-names { margin: 10px 0 0; color: var(--accent); font: 400 clamp(2.4rem, 11.6vw, 3rem)/1.05 var(--script); letter-spacing: 0; text-transform: none; }
+.invite-names small { margin: 0; color: var(--gold); font: 700 .8rem/1.5 var(--plain); letter-spacing: .04em; }
+.invite-names span { display: block; font: 400 1.5rem/1.2 'Kad Meow', var(--script); color: var(--ink); }
+.invite-bismillah { width: 72%; height: auto; margin: 0 auto 20px; }
+.invite-amin { margin-top: 16px; color: var(--gold); font-weight: 700; letter-spacing: .03em; }
+#butiran { padding-top: 17cqw; }
+.invite-when { margin-top: 14px; }
+.invite-when::before { margin-bottom: 8px; }
+.invite-when time, .kd-demo address strong { display: block; color: var(--gold); font-size: 1.12rem; font-weight: 700; }
+.kd-demo address { margin-top: 12px; font-style: normal; text-wrap: balance; }
+.invite-schedule { width: fit-content; margin: 6px auto 0; text-align: left; }
+.invite-schedule li { display: flex; align-items: center; gap: 17px; position: relative; padding-block: 10px; }
+.invite-schedule li:not(:last-child)::after {
+  content: ''; position: absolute; left: 24px; top: calc(50% + 25px); height: calc(100% - 50px); width: 1px; background: #8a724d99;
+}
+.invite-schedule svg {
+  flex: none; width: 49px; height: 49px; padding: 12px; border-radius: 50%; color: #fff; background: var(--button);
+  outline: 1px solid #8a724d66; outline-offset: 3px;
+}
+.invite-schedule time { display: block; color: var(--gold); font: 700 .82rem/1.3 var(--plain); }
+.invite-schedule p { font: 500 1.34rem/1.2 var(--lace-font); }
+/* Gallery: wedding keepsakes laid out on the silk from the opening. One unit (--u) follows
+   the smaller side of the page, so the arrangement holds on short and tall phones. */
+.invite-gallery { padding: 0; }
+.keepsakes { position: absolute; inset: 0; container-type: size; }
+.keepsake {
+  --u: min(1cqw, .645cqh); position: absolute; left: var(--x); top: var(--y); width: calc(var(--w) * var(--u));
+  transform: translate(-50%, -50%) rotate(var(--r, 0deg)); filter: drop-shadow(0 2px 2px #3c2d1e40) drop-shadow(0 7px 9px #3c2d1e4d);
+}
+.keepsake > svg { display: block; width: 100%; height: auto; fill: var(--tone); }
+.keepsake-line { fill: none; stroke: var(--rule); stroke-width: 1.3; }
+.keepsake > div { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--text); }
+.keep-script { font-family: var(--script); font-weight: 400; line-height: 1; }
+.keep-card { --x: 50%; --y: 50%; --w: 52; --r: -4deg; --tone: #fbf9ef; --rule: #a37a45; --text: #5e4322; }
+.kd-demo .keep-card h2 { margin: 0; font: 600 calc(var(--u) * 3.3)/1.5 var(--plain); letter-spacing: .1em; }
+.keep-card .keep-script { margin: calc(var(--u) * 3) 0; font-size: calc(var(--u) * 12); }
+.keep-card .keep-script span { display: block; font: 400 .6em/1 'Kad Meow', var(--script); }
+.keep-card p { font-size: calc(var(--u) * 3.3); letter-spacing: .06em; }
+.keep-card .keep-script { letter-spacing: 0; }
+.keep-tag { --rule: #f6ead0; --text: #fffdf2; }
+.keep-tag .keep-script { font-size: calc(var(--u) * 7); }
+.keep-tag-bride { --x: 15%; --y: 50%; --w: 31; --r: -11deg; --tone: #76502a; }
+.keep-tag-groom { --x: 84%; --y: 60%; --w: 33; --r: 9deg; --tone: #a07a48; }
+.keep-note { --x: 84%; --y: 42%; --w: 26; --r: 7deg; --tone: #f0e4ca; --rule: #a37a45; --text: #5e4322; }
+.keep-note p { padding: 0 14%; font-size: calc(var(--u) * 3.1); font-family: var(--hand); font-weight: 400; line-height: 1.3; }
+.kd-demo .invite-gallery .keep-photo { min-height: 0; padding: calc(var(--u) * 1.7) calc(var(--u) * 1.7) calc(var(--u) * 6); background: #fffefa; }
+.keep-photo img { display: block; width: 100%; height: auto; }
+.keep-photo-0 { --x: 25%; --y: 18%; --w: 44; --r: -6deg; }
+.keep-photo-1 { --x: 75%; --y: 19%; --w: 42; --r: 5deg; }
+.keep-photo-2 { --x: 24%; --y: 79%; --w: 42; --r: 5deg; }
+.keep-photo-3 { --x: 75%; --y: 82%; --w: 44; --r: -5deg; }
+.keep-seal { --x: 50%; --y: 73.5%; --w: 14; height: auto; filter: sepia(1) saturate(1.5) hue-rotate(-8deg) brightness(.92) drop-shadow(0 3px 4px #3c2d1e66); }
+.keep-envelope { --x: 47%; --y: 47%; --w: 84; --r: 13deg; aspect-ratio: 1.45; }
+.keep-envelope i { position: absolute; inset: 0; background: linear-gradient(135deg, #c2aa87, #a68c67); }
+.keep-envelope i:nth-child(2) { clip-path: polygon(0 0, 52% 56%, 0 100%); background: #b89f7b; }
+.keep-envelope i:nth-child(3) { clip-path: polygon(100% 0, 48% 56%, 100% 100%); background: #ad936f; }
+.keep-petal { height: auto; filter: saturate(.12) brightness(1.17) drop-shadow(0 3px 3px #3c2d1e4d); }
+.keep-petal-1 { --x: 50%; --y: 6%; --w: 9; --r: 30deg; }
+.keep-petal-2 { --x: 8%; --y: 62%; --w: 10; --r: -50deg; }
+.keep-petal-3 { --x: 51%; --y: 93%; --w: 10; --r: 100deg; }
+@media (hover: hover) { .keep-photo { transition: scale .25s; } .keep-photo:hover { scale: 1.03; } }
+.invite-controls { display: flex; align-items: center; justify-content: center; gap: 24px; font-variant-numeric: lining-nums tabular-nums; }
+.invite-controls button { display: grid; place-items: center; width: 42px; border-radius: 50%; font-size: 17px; }
+.invite-controls span { letter-spacing: .15em; color: var(--gold); }
+.invite-lightbox { padding: 0; margin: auto; width: min(94vw, 86svh, 640px); border: none; border-radius: 14px; }
+.invite-lightbox::backdrop { background: #1f1710db; }
+.invite-lightbox img { width: 100%; height: auto; display: block; }
+.invite-lightbox .invite-controls { padding: 12px; gap: 16px; }
+.kd-demo .invite-lightbox .invite-controls button { min-height: 42px; }
+.kd-demo form { display: grid; gap: 12px; margin-top: 12px; grid-template-columns: minmax(0,1fr); }
+.kd-demo label, .kd-demo legend { text-align: left; font-size: .88rem; }
+.kd-demo input:not([type=radio],[type=file]), .kd-demo select, .kd-demo textarea {
+  display: block; width: 100%; padding: 11px 14px; margin-top: 5px; border: 1px solid #c0ad8c;
+  border-radius: 9px; background: #fffefad9; color: var(--ink); font: 600 1rem/1.5 var(--plain); resize: vertical;
+}
+.kd-demo fieldset { display: flex; gap: 24px; border: 0; }
+.kd-demo legend { margin-bottom: 6px; }
+.kd-demo fieldset label { display: flex; align-items: center; gap: 7px; cursor: pointer; }
+.kd-demo input[type=radio] { width: 18px; height: 18px; accent-color: var(--accent); }
+.kd-demo .invite-panel button { min-height: 42px; }
+.kd-demo button.invite-action {
+  border-radius: 28px;
+  padding: 11px 14px;
+}
+.kd-demo button:disabled { opacity: .55; cursor: default; }
+.invite-inline { flex-wrap: wrap; }
+.invite-inline button { display: flex; align-items: center; justify-content: center; gap: 4px; flex: 1 auto; padding: 7px 9px; border-radius: 22px; font-size: .8rem; }
+.invite-panel small { display: block; margin-top: 4px; font-size: .8rem; }
+.invite-panel audio { display: block; max-width: 100%; margin: 8px auto; }
+/* Guest wishes: two columns of small cards, photo on top. A voice wish takes the full row so its player fits. */
+#tetamu { padding-inline: 9.5cqw; }
+#tetamu > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+.invite-panel blockquote {
+  margin: 0; padding: 14px 10px; display: flex; flex-direction: column; align-items: center; gap: 9px; text-align: center;
+  border: 1px solid #8a724d3d; border-radius: 16px; background: #fffdf6b3;
+}
+.invite-panel blockquote:has(audio) { grid-column: 1 / -1; }
+.invite-panel blockquote > div { width: 100%; }
+.invite-panel blockquote strong { color: var(--gold); font-weight: 700; }
+.invite-panel blockquote p { margin-top: 3px; white-space: pre-line; font: 400 .84rem/1.4 var(--hand); text-wrap: balance; }
+/* Wishlist: a bingo card. Each square is one button; a picked square greys out under a red stamp. */
+#wishlist { padding-inline: 9.5cqw; }
+.bingo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 14px; padding: 7px; border: 1px solid #a37a45; border-radius: 16px; background: #fffdf6b3; outline: 1px solid #a37a4580; outline-offset: 3px; }
+.bingo li { min-width: 0; }
+.kd.kd-demo .bingo-gift {
+  position: relative; display: flex; flex-direction: column; gap: 4px; width: 100%; height: 100%; padding: 6px 5px; text-align: center;
+  border: 1px solid #8a724d3d; border-radius: 10px; background: #fffefa; opacity: 1;
+}
+.kd.kd-demo .bingo-gift strong { font: 700 .74rem/1.2 var(--plain); color: var(--ink); overflow-wrap: normal; }
+.bingo-photo { display: block; }
+.bingo-photo img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 6px; transition: filter .25s; }
+.bingo-pick { padding: 5px 2px; border-radius: 20px; background: var(--button); color: #fff; font: 500 .72rem/1.3 var(--ui); }
+.kd.kd-demo .bingo-gift[aria-pressed=true] { background: #e4e1db; }
+.bingo-gift[aria-pressed=true] img { filter: grayscale(1) opacity(.5); }
+.kd.kd-demo .bingo-gift[aria-pressed=true] strong { color: #6b665e; }
+.bingo-gift[aria-pressed=true] .bingo-pick { background: none; color: #5f5a52; }
+.bingo-gift em {
+  position: absolute; left: 50%; top: 48%; padding: 3px 7px; border: 2px solid; border-radius: 5px; outline: 1px solid; outline-offset: 2px;
+  color: #b3202a; font: 700 .8rem/1.2 var(--plain); letter-spacing: .07em; text-transform: uppercase; white-space: nowrap;
+  transform: translate(-50%, -50%) rotate(-14deg); mix-blend-mode: multiply;
+}
+.bingo-free { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 6px; border-radius: 10px; background: linear-gradient(135deg, #f8ecd2, #ead7b2); }
+.bingo-free::before { content: ''; width: 52px; aspect-ratio: 1.43; background: url('/kad-digital/lace-ring.webp') center / contain no-repeat; }
+.bingo-free p { font-size: .86rem; line-height: 1.25; }
+@media (prefers-reduced-motion: no-preference) {
+  .bingo-gift:enabled em { animation: stamp .32s cubic-bezier(.2,.9,.3,1.2); }
+  @keyframes stamp { from { opacity: 0; transform: translate(-50%, -50%) rotate(-24deg) scale(2.2); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .invite-scroll { scroll-behavior: auto; }
+  .invite-bar, .stage-silk, .invite-edges > div { transition: none; }
+}
+/* A wire-bound wall calendar: brown header, ruled squares, later months showing underneath,
+   and the wedding day ringed by hand in red pen. */
+.invite-month {
+  position: relative; margin: 20px 4px 10px; rotate: -1.2deg; border-radius: 3px 3px 5px 5px;
+  background: linear-gradient(165deg, #fffefb 40%, #f6efdf);
+  box-shadow: 0 0 0 1px #8a724d2e, 0 3px 0 -1px #f3ead7, 0 4px 0 -1px #b9a57f, 0 7px 0 -3px #efe5d0, 0 8px 0 -3px #b09b74, 0 16px 22px -4px #3c2d1e57;
+}
+.invite-month::before {
+  content: ''; position: absolute; z-index: 1; inset: -10px 9px auto; aspect-ratio: 273 / 25;
+  background: url('/kad-digital/calendar-rings.svg') center / 100% 100% no-repeat; /* one picture: repeated tiles show seams on iPhones */
+}
+.invite-month strong {
+  display: block; padding: 21px 8px 7px; border-radius: 3px 3px 0 0; background: var(--button); color: #fffaf0;
+  font: 700 .95rem/1.2 var(--plain); letter-spacing: .16em; text-transform: uppercase;
+}
+.invite-month > div { display: grid; grid-template-columns: repeat(7, 1fr); padding: 0 7px 8px; font: 600 .8rem/26px var(--plain); }
+.invite-month b { color: var(--gold); font-weight: 700; }
+.invite-month span { box-shadow: inset 0 1px #8a724d38, inset -1px 0 #8a724d26; }
+.invite-month span:nth-child(7n) { box-shadow: inset 0 1px #8a724d38; }
+.invite-month > div > :nth-child(7n) { color: #b3202a; }
+.invite-month .is-day { position: relative; font-weight: 700; }
+.invite-month svg { width: 46px; height: 38px; }
+.pen-ring {
+  position: absolute; z-index: 1; left: 50%; top: 50%; translate: -50% -50%; overflow: visible; pointer-events: none;
+  fill: none; stroke: #b3202a; stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 1; mix-blend-mode: multiply;
+}
+.invite-month[data-reveal=wait] path { stroke-dashoffset: 1; }
+.invite-month[data-reveal=in] path { animation: pen 1.5s ease-in-out .9s backwards; }
+@keyframes pen { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+/* Countdown: an old split-flap clock, one card per digit. The four layers of a digit are
+   new top, old bottom, falling old top, landing new bottom; at rest the last one covers the second. */
+.invite-count { display: flex; justify-content: space-between; margin: 28px 2px 24px; color: var(--gold); font: 600 .76rem/1.3 var(--plain); }
+.invite-count > div > div { display: flex; gap: 2px; margin-bottom: 8px; filter: drop-shadow(0 3px 4px #3c2d1e4d); }
+.flip { position: relative; width: 7.4cqw; height: 11.4cqw; perspective: 40cqw; }
+.flip i {
+  position: absolute; left: 0; right: 0; height: calc(50% - .5px); overflow: hidden; backface-visibility: hidden;
+  background: linear-gradient(#6d4a29, #5c3d20); color: #fdf5e4; font: 700 7.6cqw/11.4cqw var(--plain); font-style: normal; text-align: center;
+}
+.flip i:nth-child(odd) { top: 0; border-radius: 5px 5px 0 0; transform-origin: 50% 100%; box-shadow: inset 0 1px #ffffff2e; }
+.flip i:nth-child(even) { bottom: 0; border-radius: 0 0 5px 5px; transform-origin: 50% 0; background: linear-gradient(#4f3319, #64431f); line-height: 0; }
+.flip i:nth-child(3) { visibility: hidden; }
+.flip::after { content: ''; position: absolute; z-index: 1; inset: calc(50% - 2.5px) -1px auto; height: 5px; background: linear-gradient(90deg, #c9ad7c 2px, transparent 2px calc(100% - 2px), #c9ad7c calc(100% - 2px)); }
+@media (prefers-reduced-motion: no-preference) {
+  .flip[data-turning=true] i:nth-child(3) { animation: flap-fall .28s ease-in both; }
+  .flip[data-turning=true] i:nth-child(4) { animation: flap-land .28s ease-out .28s both; }
+}
+@keyframes flap-fall { from { visibility: visible; transform: none; } to { visibility: visible; transform: rotateX(-90deg); } }
+@keyframes flap-land { from { transform: rotateX(90deg); } to { transform: none; } }
+#kira-detik .invite-action { width: fit-content; border-radius: 28px; padding-block: 11px; min-height: 42px; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0 auto; }
+#kira-detik .invite-action svg { font-size: 1.25em; }
+.invite-panel .invite-action { padding-inline: 24px; font-size: .9rem; }
+/* RSVP on letter paper: a taped sheet with a second one behind it. The guest's answers are in pen, on ruled lines,
+   and the choice is ringed by hand like the date on the calendar. */
+.letter > div, .letter-dialog > div {
+  --pen: #2f3d66;
+  background: linear-gradient(160deg, #fffdf5 30%, #f5ecd8); color: var(--ink);
+}
+.letter { position: relative; margin: 14px 0 0; rotate: -1.2deg; }
+.letter > div { padding: 34px 20px 24px; box-shadow: 0 0 0 1px #8a724d24, 0 10px 24px #3c2d1e33; }
+.letter::before, .letter::after, .letter-dialog::before, .letter-dialog::after { content: ''; position: absolute; }
+.letter::before, .letter-dialog::before {
+  z-index: 2; top: -13px; left: 50%; width: 104px; height: 27px; translate: -50%; rotate: -2deg;
+  background: repeating-linear-gradient(90deg, #ffffff3d 0 2px, transparent 2px 7px), #d9c29acc; box-shadow: 0 1px 3px #3c2d1e33;
+  clip-path: polygon(0 0, 100% 0, 98% 17%, 100% 33%, 98% 50%, 100% 67%, 98% 83%, 100% 100%, 0 100%, 2% 83%, 0 67%, 2% 50%, 0 33%, 2% 17%);
+}
+.letter::after, .letter-dialog::after { z-index: -1; inset: 3px 1px -4px; rotate: 2.2deg; background: #ede1c7; box-shadow: 0 8px 20px #3c2d1e2e; }
+.letter-name { color: var(--pen); font: 400 1.6rem/1.3 var(--hand); }
+.letter .invite-action { margin: 16px auto 0; }
+.letter .ink-stamp { display: block; width: fit-content; margin: 0 auto 14px; }
+.ink-stamp {
+  padding: 6px 14px; border: 2.5px solid; border-radius: 7px; outline: 1px solid; outline-offset: 3px; color: #b3202a;
+  font: 700 1.05rem/1.2 var(--plain); letter-spacing: .1em; text-transform: uppercase; rotate: -7deg; mix-blend-mode: multiply;
+}
+.invite-dialog.letter-dialog { overflow: visible; border-radius: 0; background: none; box-shadow: none; }
+.invite-dialog.letter-dialog > div { position: relative; max-height: 86svh; overflow-y: auto; padding: 28px 24px 22px; text-align: left; box-shadow: 0 24px 60px #2b211759; }
+.letter-dialog h2, .letter-dialog form > p { text-align: center; }
+.kd-demo .letter-dialog h2 { margin-bottom: 2px; }
+.kd-demo .letter-dialog form { gap: 13px; }
+.kd-demo .letter-dialog :is(label, legend) { color: var(--gold); font-size: .78rem; letter-spacing: .02em; }
+.kd-demo .letter-dialog :is(input:not([type=radio]), select, textarea) {
+  margin: 0; padding: 3px 4px; border: 0; border-bottom: 1.5px solid #8a724d73; border-radius: 0; background-color: transparent;
+  color: var(--pen); font: 400 1.18rem/1.5 var(--hand);
+}
+.kd-demo .letter-dialog textarea { padding: 0 4px; border: 0; line-height: 31px; background: repeating-linear-gradient(transparent 0 29.5px, #8a724d73 29.5px 31px) local; resize: none; }
+.kd-demo .letter-dialog :is(input:not([type=radio]), select, textarea):focus { outline: none; box-shadow: none; border-color: var(--accent); background-color: #d9c29a40; }
+.letter-row { display: flex; gap: 18px; }
+.letter-row label:first-child { flex: 1; }
+.letter-row label:last-child:not(:first-child) { width: 84px; }
+.kd-demo .letter-dialog fieldset { gap: 14px; }
+.kd-demo .letter-dialog fieldset label { position: relative; padding: 5px 20px; color: var(--pen); font: 400 1.22rem/1.4 var(--hand); }
+.letter-dialog fieldset input { position: absolute; opacity: 0; }
+.letter-dialog fieldset label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+.letter-dialog .pen-ring { width: 100%; height: 112%; }
+@media (prefers-reduced-motion: no-preference) {
+  .letter-dialog .pen-ring path { animation: pen .7s ease-in-out backwards; }
+  .letter-dialog[open] { animation: letter-in .8s cubic-bezier(.2,.8,.2,1); }
+  .letter .ink-stamp { animation: ink .35s cubic-bezier(.2,.9,.3,1.2) .9s backwards; }
+}
+@keyframes letter-in { from { opacity: 0; translate: 0 70px; rotate: -5deg; } }
+@keyframes ink { from { opacity: 0; scale: 2; } }
+.invite-paper footer { display: grid; justify-items: center; gap: 14px; padding: 10cqw 15cqw calc(var(--bar) + 145px); text-align: center; font-size: .82rem; }
+.invite-paper footer > a svg { font-size: 1.25em; }
+.invite-paper footer > a { display: flex; align-items: center; gap: 6px; font: 500 .84rem var(--ui); }
+.invite-paper footer .kd-languages { margin: 0; font: 500 .8rem/1.2 var(--ui); }
+.invite-dialog {
+  margin: auto; padding: 0; width: min(92vw, 398px); max-height: 88svh; border: none;
+  color: var(--ink); border-radius: 22px; background: #fbf7ec; box-shadow: 0 28px 88px #2b211744;
+}
+.invite-dialog::backdrop { background: #2b211766; backdrop-filter: blur(7px); }
+.invite-dialog > div { padding: 26px 22px; text-align: center; }
+.kd-demo .invite-dialog h2 { font-size: 1.5rem; margin-bottom: 18px; }
+.kd.kd-demo .invite-dialog .invite-close {
+  position: absolute; top: 14px; right: 14px; display: grid; place-items: center; width: 38px; height: 38px; min-height: 0; padding: 0;
+  border-radius: 50%; background: #efe4cd; color: var(--button); font-size: 15px; transition: background .2s, color .2s;
+}
+.kd.kd-demo .invite-dialog .invite-close::after { content: ''; position: absolute; inset: -5px; }
+.kd.kd-demo .invite-dialog .invite-close:active { background: var(--button); color: #fff; }
+@media (hover: hover) { .kd.kd-demo .invite-dialog .invite-close:hover { background: var(--button); color: #fff; } }
+.kd-demo dialog:focus { outline: none; }
+.invite-dialog form { gap: 12px; margin: 0; }
+.invite-dialog a { display: flex; align-items: center; justify-content: center; gap: 9px; padding: 13px; border-radius: 28px; margin-top: 12px; font-size: .88rem; }
+@media (max-width: 370px) {
+  .invite-bar { gap: 3px; padding: 5px; }
+}
+@media (max-width: 370px) { .kd-demo .invite-panel h2 { font-size: 1.12rem; } }
+@media (max-height: 700px) {
+  .kd-demo { font-size: .9rem; }
+  .invite-hand { font-size: .97rem; }
+  .invite-host { margin-block: 5px; line-height: 1.3; }
+  .invite-salam { font-size: 1.22rem; }
+  .kd-demo .invite-names { margin-top: 5px; font-size: 2.1rem; }
+  .invite-bismillah { margin-bottom: 12px; }
+  .invite-when { margin-top: 10px; }
+  .kd-demo .invite-panel:not(.invite-gallery) h2 { margin-bottom: 8px; }
+  .kd-demo .invite-panel h2::after { margin-top: 3px; }
+  .invite-month strong { padding: 18px 8px 4px; font-size: .84rem; }
+  .invite-month > div { padding-bottom: 5px; line-height: 23px; }
+  .invite-month svg { width: 42px; height: 33px; }
+  .invite-count { margin-block: 22px 20px; }
+  .invite-schedule li { padding-block: 9px; }
+  .bingo { gap: 5px; margin-top: 8px; padding: 5px; }
+  .bingo-pick { padding-block: 3px; }
+  .bingo-free::before { width: 38px; }
+  #wishlist .invite-hand { font-size: .88rem; }
+  .invite-panel:not(.invite-gallery) { padding-block: 19cqw 17cqw; }
+}
+@media (max-height: 820px) {
+  .kd-demo #wishlist { padding-block: 17cqw 12cqw; }
+  .kd-demo #wishlist h2 { margin-bottom: 6px; }
+  .bingo { margin-top: 8px; }
+}
