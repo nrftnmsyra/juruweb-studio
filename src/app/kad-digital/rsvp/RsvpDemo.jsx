@@ -19,6 +19,7 @@ import Wishlist from './Wishlist';
 import { calmScroll, glideTo } from './scroll';
 import WishPopup from './WishPopup';
 import Music, { readyMusic, startMusic } from './Music';
+import Petals from './Petals';
 
 const song = '/kad-digital/lagu.mp3';
 
@@ -210,12 +211,13 @@ export default function RsvpDemo({ lang }) {
       <div className="invite-stage invite-edges" data-scene={scene} aria-hidden="true">
         <div><i className="stage-frame" /></div><div><i className="stage-frame" /></div>
       </div>
+      <Petals hidden={!opened} />
       <div className="invite-scroll" ref={scroller} tabIndex={-1} inert={!opened}>
       <div className="invite-paper">
         <section id="majlis" className="invite-cover" data-opened={opened}>
-          <Image className="cover-text" src="/kad-digital/lace-cover-text.webp" alt={tr('Undangan perkahwinan Irdina dan Naim')} width={720} height={710} unoptimized preload />
+          <Image className="cover-text" src="/kad-digital/magnolia-cover-text.webp" alt={tr('Undangan perkahwinan Irdina dan Naim')} width={720} height={710} unoptimized preload />
           <Image className="cover-hands" src="/kad-digital/lace-hands.webp" alt="" width={960} height={720} unoptimized preload />
-          <a href="#butiran" className="invite-next" aria-label={tr('Butiran majlis')}><PiCaretDownBold /></a>
+          <a href="#butiran" className="invite-next" aria-label={tr('Butiran majlis')}><span>{tr('Scroll')}</span><PiCaretDownBold /></a>
         </section>
         <section className="invite-panel" id="butiran">
           <p className="invite-salam" lang="ar" dir="rtl">السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ</p>
@@ -271,14 +273,14 @@ export default function RsvpDemo({ lang }) {
         <footer>
           <p>{tr('Demo sahaja. Semua maklumat kekal pada halaman ini dan hilang apabila dimuat semula.')}</p>
           <a href="#majlis"><PiArrowUpBold aria-hidden="true" />{tr('Kembali ke jemputan')}</a>
-          <LanguageLinks lang={lang} path="/kad-digital/rsvp" />
+          <LanguageLinks lang={lang} path="/kad-digital/rsvp" target="_top" />
         </footer>
       </div>
       </div>
       <WishPopup tr={tr} wishes={wishes} active={opened && !['majlis', 'butiran', 'kira-detik', 'ucapan', 'tetamu'].includes(scene)} />
       <nav className="invite-bar" inert={!opened || scene === 'majlis'} aria-label={tr('Halaman')}>
         {links.map(([label, Icon]) => (
-          <button type="button" key={label} onClick={() => open(label)}>
+          <button type="button" key={label} className={label === 'RSVP' ? 'invite-rsvp' : undefined} onClick={() => open(label)}>
             <Icon aria-hidden="true" />{tr(label)}
           </button>
         ))}

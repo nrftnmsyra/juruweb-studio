@@ -2,10 +2,10 @@
 
 import { translator } from './languages';
 
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { FaWhatsapp } from 'react-icons/fa';
-import { MdArrowBack, MdArrowForward, MdCheck, MdClose, MdZoomIn } from 'react-icons/md';
+import { MdArrowForward, MdCheck, MdClose, MdZoomIn } from 'react-icons/md';
 import OpeningVideo from './OpeningVideo';
 import { TEMPLATES, PACKAGES, BOARD_PRICE, orderLink } from '@/lib/kadDigital';
 
@@ -24,6 +24,13 @@ export default function TemplatePicker({ children, lang }) {
   const colourOf = (t) => t.colours[picked[t.id] ?? 0];
   const colour = colourOf(tpl);
   const move = (step) => setIndex((i) => (i + step + TEMPLATES.length) % TEMPLATES.length);
+
+  // Fetch the other colours of the card in the middle while the guest looks, so a colour tap shows at once.
+  useEffect(() => {
+    const t = TEMPLATES[index];
+    const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 300));
+    idle(() => t.colours.forEach((c) => { new window.Image().src = src(t, c); }));
+  }, [index]);
   const included = plan.id === 'penuh';
   const extra = custom && plan.custom;
   const total = plan.price + (board && !included ? BOARD_PRICE : 0) + (extra || 0);
@@ -55,11 +62,6 @@ export default function TemplatePicker({ children, lang }) {
           <div>
             <h2>{tr('Koleksi jemputan')}</h2>
             <p className="kd-lead">{tr('Pilih kad untuk menukar warna. Tekan kad tengah untuk melihat butirannya.')}</p>
-          </div>
-          <div className="kd-controls">
-            <button type="button" aria-label={tr('Rekaan sebelumnya')} onClick={() => move(-1)}><MdArrowBack /></button>
-            <span>{index + 1} / {TEMPLATES.length}</span>
-            <button type="button" aria-label={tr('Rekaan seterusnya')} onClick={() => move(1)}><MdArrowForward /></button>
           </div>
         </div>
         <div className="kd-stage"
@@ -108,7 +110,11 @@ export default function TemplatePicker({ children, lang }) {
 
       <section className="kd-sec kd-wrap kd-order" id="pakej">
         <div className="kd-product">
-          <Image key={plan.id} src={plan.img} alt={tr(plan.alt)} width={1122} height={1402} sizes="(max-width: 760px) 95vw, 530px" />
+          {/* All three pictures load together, so tapping another package swaps at once. */}
+          {PACKAGES.map((p) => (
+            <Image key={p.id} src={p.img} alt={p === plan ? tr(p.alt) : ''} aria-hidden={p !== plan} data-on={p === plan}
+              width={1122} height={1402} sizes="(max-width: 760px) 95vw, 530px" />
+          ))}
         </div>
         <div className="kd-options">
           <h2>{tr('Sesuaikan pakej anda')}</h2>
@@ -126,7 +132,7 @@ export default function TemplatePicker({ children, lang }) {
             <label><input type="checkbox" disabled={included} checked={included || board} onChange={(e) => setBoard(e.target.checked)} />{tr('Rekaan welcome board')}<b>{included ? tr('Termasuk') : `+RM${BOARD_PRICE}`}</b></label>
             <details>
               <summary>{tr('Lihat contoh welcome board')}</summary>
-              <Image src="/kad-digital/board-pelamin.webp" alt={tr('Welcome board di hadapan pelamin')} width={2304} height={1536} sizes="520px" />
+              <Image src="/kad-digital/aksara-board.webp" alt={tr('Welcome board magnolia di hadapan pelamin')} width={1536} height={1024} sizes="520px" />
             </details>
             <small>{tr('Kos cetakan tidak termasuk.')}</small>
           </div>
@@ -141,7 +147,7 @@ export default function TemplatePicker({ children, lang }) {
       <section className="kd-end" id="contoh">
         <div className="kd-wrap kd-end-in">
           <div className="kd-envelope" aria-hidden="true">
-            <Image src={included ? plan.img : src(tpl, colour)} alt="" width={360} height={640} unoptimized />
+            <Image src={src(tpl, colour)} alt="" width={360} height={640} unoptimized />
             <div className="kd-pocket" />
             <div className="kd-seal" />
           </div>

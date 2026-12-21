@@ -69,8 +69,8 @@ export default async function KadDigitalPage({ searchParams }) {
           <div className="kd-wrap kd-hero-in">
             <div className="kd-hero-say">
               <AksaraLogo onDark />
-              <h1>{tr('Jemputan untuk')}<br />{tr('hari bahagia')}</h1>
-              <p className="kd-lead">{tr('Padankan kad dengan warna majlis anda, kongsi di WhatsApp dan terima RSVP terus daripada tetamu.')}</p>
+              <h1>{tr('Jemputan untuk')}<br /><em>{tr('Hari bahagia anda.')}</em></h1>
+              <p className="kd-lead">{tr('Padan warna majlis, kongsi di WhatsApp, terima RSVP terus.')}</p>
               <div className="kd-acts">
                 <a className="kd-btn kd-pearl" href="#template">{tr('Pilih rekaan')}<MdArrowForward aria-hidden="true" /></a>
                 <Link className="kd-play" href={localPath('/kad-digital/rsvp', lang)}>
@@ -79,7 +79,7 @@ export default async function KadDigitalPage({ searchParams }) {
               </div>
             </div>
             <a href="#template" className="kd-sample" aria-label={tr('Terokai koleksi kad')}>
-              <Image src="/kad-digital/lace-sage.webp" alt={tr('Kad Lace hijau sage')} width={720} height={1280} unoptimized />
+              <Image src="/kad-digital/aksara-demo.webp" alt={tr('Kad digital magnolia pink')} width={720} height={1280} unoptimized />
             </a>
           </div>
         </section>

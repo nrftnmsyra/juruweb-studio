@@ -3,6 +3,7 @@ import { PiMusicNotesFill, PiPauseFill } from 'react-icons/pi';
 
 // Sound may only begin with a guest's own touch, but the song should wait for the envelope to finish opening.
 // So the touch that opens it starts the song silently, and startMusic rewinds it and lets it be heard.
+// The song is only fetched from that touch, so it never slows the envelope down.
 export function readyMusic(audio) {
   const play = () => audio.play().catch(() => {});
   audio.muted = true;
@@ -41,7 +42,7 @@ export default function Music({ tr, src, audio, hidden }) {
   }, [audio]);
   return (
     <>
-      <audio ref={audio} src={src} loop preload="auto" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />
+      <audio ref={audio} src={src} loop preload="none" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />
       <button type="button" className="invite-music" hidden={hidden} aria-label={tr(playing ? 'Hentikan lagu' : 'Main lagu')}
         onClick={() => {
           if (playing) audio.current.pause(); else audio.current.play();

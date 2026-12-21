@@ -17,8 +17,8 @@ export const PACKAGES = [
     line: 'Pilih template, tukar warna, siap.',
     // Optional upgrade shown on the card: changes beyond the colour, for a little extra.
     custom: 5,
-    img: '/kad-digital/emerald-kad.webp',
-    alt: 'Kad digital hijau sage pada telefon di atas satin emerald bersama orkid dan cincin emas',
+    img: '/kad-digital/aksara-seri.webp',
+    alt: 'Kad digital magnolia pink pada telefon di atas linen gading bersama dahan magnolia dan cincin emas',
     items: [
       'Pilih satu template yang korang suka',
       'Tukar warna ikut tema majlis',
@@ -33,8 +33,8 @@ export const PACKAGES = [
     kind: 'Kad Digital & RSVP',
     price: 45,
     line: 'Tetamu jawab terus dalam kad.',
-    img: '/kad-digital/emerald-rsvp.webp',
-    alt: 'Dua telefon, satu tunjuk kad kahwin Lace hijau sage dan satu lagi borang RSVP',
+    img: '/kad-digital/aksara-sanding.webp',
+    alt: 'Dua telefon, satu tunjuk kad kahwin magnolia dan satu lagi borang RSVP',
     items: [
       'Semua dalam Set Seri',
       'Borang RSVP ikut warna kad korang',
@@ -48,8 +48,8 @@ export const PACKAGES = [
     kind: 'Fully customize design',
     price: 85,
     line: 'Kad, RSVP dan welcome board, semua sepadan.',
-    img: '/kad-digital/emerald-penuh.webp',
-    alt: 'Welcome board hijau sage pada easel emas dengan kad digital dan borang RSVP sepadan',
+    img: '/kad-digital/aksara-raja.webp',
+    alt: 'Welcome board magnolia pink pada easel emas dengan dahan magnolia',
     items: [
       'Kad digital dan RSVP sekali',
       'Fully customize design ikut tema korang, bukan template',
