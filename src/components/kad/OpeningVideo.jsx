@@ -1,26 +1,39 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { translator } from './languages';
 
-/** The ribbon-and-doors opening on loop. Stays on the still poster when motion is turned off. */
-export default function OpeningVideo() {
-  const ref = useRef(null);
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    ref.current?.play().catch(() => {}); // blocked autoplay (e.g. low power mode) keeps the poster
-  }, []);
+import { useRef } from 'react';
+import { MdClose, MdPlayCircle } from 'react-icons/md';
+
+export default function OpeningVideo({ label, lang }) {
+  const tr = translator(lang);
+  const film = useRef(null);
+  const video = useRef(null);
+
   return (
-    <video
-      ref={ref}
-      src="/kad-digital/buka-reben.mp4"
-      poster="/kad-digital/buka-reben.webp"
-      width={720}
-      height={1280}
-      muted
-      loop
-      playsInline
-      preload="metadata"
-      aria-label="Contoh kad digital: reben dibuka, pintu gingham terbuka dan kad jemputan Sofea & Haris keluar"
-    />
+    <>
+      <button type="button" className="kd-play" onClick={() => {
+        film.current.showModal();
+        video.current.play().catch(() => {});
+      }}>
+        <MdPlayCircle aria-hidden="true" /> {label ?? tr('Demo kad Loket')}
+      </button>
+      <dialog ref={film} className="kd-zoom" aria-label={tr('Demo kad Loket')} onClose={() => video.current.pause()}>
+        <button type="button" onClick={() => film.current.close()} aria-label={tr('Tutup')}><MdClose /></button>
+        <video
+          ref={video}
+          controls
+          src="/kad-digital/buka-reben.mp4"
+          poster="/kad-digital/buka-reben.webp"
+          width={720}
+          height={1280}
+          muted
+          loop
+          playsInline
+          preload="none"
+          aria-label={tr('Reben dibuka dan kad jemputan Sofea & Haris keluar')}
+        />
+      </dialog>
+    </>
   );
 }
