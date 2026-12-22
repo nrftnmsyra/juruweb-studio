@@ -296,7 +296,7 @@ export default function RsvpDemo({ lang }) {
           }} />}
           {panel === 'Hubungi' && <>
             <p>{tr('Hubungi studio tentang kad ini. Maklumat keluarga tidak dipaparkan dalam demo.')}</p>
-            <a href={orderLink(tr('Hi Juruweb! Saya nak tanya pasal kad kahwin digital Aksara.'))} target="_blank" rel="noreferrer"><PiWhatsappLogoFill aria-hidden="true" />WhatsApp · Juruweb Studio</a>
+            <a href={orderLink(tr('Hi Juruweb! Saya nak tanya pasal kad kahwin digital Aksara.'), lang)} target="_blank" rel="noreferrer"><PiWhatsappLogoFill aria-hidden="true" />WhatsApp · Juruweb Studio</a>
           </>}
           {panel === 'Lokasi' && <>
             <p>Dewan Seri Bahagia</p>

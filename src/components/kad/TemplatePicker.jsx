@@ -136,7 +136,7 @@ export default function TemplatePicker({ children, lang }) {
             </details>
             <small>{tr('Kos cetakan tidak termasuk.')}</small>
           </div>
-          <a className="kd-btn kd-btn--wa" href={orderLink(message)} target="_blank" rel="noopener noreferrer">
+          <a className="kd-btn kd-btn--wa" href={orderLink(message, lang)} target="_blank" rel="noopener noreferrer">
             <FaWhatsapp /> {tr('Tempah di WhatsApp')}<span aria-live="polite">RM{total}</span>
           </a>
         </div>
@@ -161,7 +161,7 @@ export default function TemplatePicker({ children, lang }) {
               </div>
               <b>RM{total}</b>
             </div>
-            <a className="kd-btn kd-send" href={orderLink(message)} target="_blank" rel="noopener noreferrer">
+            <a className="kd-btn kd-send" href={orderLink(message, lang)} target="_blank" rel="noopener noreferrer">
               <FaWhatsapp aria-hidden="true" /> {tr('Tempah di WhatsApp')}<MdArrowForward aria-hidden="true" />
             </a>
             <div className="kd-links">
