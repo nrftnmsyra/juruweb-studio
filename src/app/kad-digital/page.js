@@ -10,22 +10,74 @@ import { language, localPath, translator } from '@/components/kad/languages';
 import LanguageLinks from '@/components/kad/LanguageLinks';
 import './kad.css';
 
+const SITE = 'https://' + (process.env.VERCEL_PROJECT_PRODUCTION_URL || 'juruweb-studio.vercel.app');
+const LOCALES = { ms: 'ms_MY', en: 'en_MY', zh: 'zh_MY' };
+
 export async function generateMetadata({ searchParams }) {
   const lang = language((await searchParams).lang);
+  const tr = translator(lang);
   const price = PACKAGES[0].price;
   const heading = {
     ms: `Kad Kahwin Digital dari RM${price}`,
     en: `Digital Wedding Invitations from RM${price}`,
     zh: `电子喜帖 RM${price} 起`,
   }[lang];
-  const title = `Aksara by Juruweb Studio | ${heading}`;
-  const description = translator(lang)('Padankan kad dengan warna majlis anda, kongsi di WhatsApp dan terima RSVP terus daripada tetamu.');
+  const title = `${heading} | Aksara by Juruweb Studio`;
+  const description = tr('Kad kahwin digital Aksara.') + ' ' + tr('Padankan kad dengan warna majlis anda, kongsi di WhatsApp dan terima RSVP terus daripada tetamu.');
   return {
+    metadataBase: new URL(SITE),
     title,
     description,
-    openGraph: { title, description, type: 'website', locale: lang + '_MY', siteName: 'Aksara by Juruweb Studio' },
+    alternates: {
+      canonical: localPath('/kad-digital', lang),
+      languages: {
+        ms: '/kad-digital',
+        en: '/kad-digital?lang=en',
+        'zh-Hans': '/kad-digital?lang=zh',
+        'x-default': '/kad-digital',
+      },
+    },
+    openGraph: {
+      title, description, type: 'website', url: localPath('/kad-digital', lang),
+      locale: LOCALES[lang], alternateLocale: Object.values(LOCALES).filter((l) => l !== LOCALES[lang]),
+      siteName: 'Aksara by Juruweb Studio',
+    },
     twitter: { card: 'summary_large_image', title, description },
   };
+}
+
+function structuredData(lang) {
+  const tr = translator(lang);
+  const url = SITE + localPath('/kad-digital', lang);
+  const data = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization', '@id': SITE + '/#juruweb', name: 'Juruweb Studio', url: SITE,
+        logo: SITE + '/light-bg-logo.png',
+      },
+      {
+        '@type': 'Product', '@id': SITE + '/kad-digital#aksara',
+        name: 'Aksara ' + tr('Kad Kahwin Digital'),
+        description: tr('Padankan kad dengan warna majlis anda, kongsi di WhatsApp dan terima RSVP terus daripada tetamu.'),
+        brand: { '@type': 'Brand', name: 'Aksara' },
+        image: SITE + '/kad-digital/opengraph-image.jpg',
+        url,
+        offers: {
+          '@type': 'AggregateOffer', priceCurrency: 'MYR', offerCount: PACKAGES.length,
+          lowPrice: Math.min(...PACKAGES.map((p) => p.price)),
+          highPrice: Math.max(...PACKAGES.map((p) => p.price)),
+          availability: 'https://schema.org/InStock',
+          seller: { '@id': SITE + '/#juruweb' },
+          offers: PACKAGES.map((p) => ({
+            '@type': 'Offer', name: p.name, price: p.price, priceCurrency: 'MYR',
+            availability: 'https://schema.org/InStock', url: url + '#pakej',
+          })),
+        },
+      },
+    ],
+  };
+  return JSON.stringify(data).replace(/</g, '\\u003c');
 }
 
 export const viewport = { themeColor: '#00382c' };
@@ -45,6 +97,7 @@ export default async function KadDigitalPage({ searchParams }) {
 
   return (
     <div className="kd" id="atas" lang={lang === 'zh' ? 'zh-Hans' : lang}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: structuredData(lang) }} />
       <header className="kd-nav">
         <div className="kd-nav-in">
           <nav aria-label={tr('Halaman')}>
