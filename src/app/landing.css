@@ -727,7 +727,7 @@ html:has(.lp), body:has(> .lp) { height: auto; width: auto; overflow: visible; b
 
 @media (max-width: 900px) {
   .lp-show-main { grid-template-columns: minmax(0, 1fr); }
-  .lp-show-stage { order: -1; max-width: 620px; width: 100%; margin: 0 auto 1.2rem; }
+  .lp-show-stage { order: -1; max-width: 620px; width: 100%; margin: 0 auto clamp(3rem, 9vw, 3.6rem); }
   .lp-show-info { text-align: center; }
   .lp-show-info p { margin-inline: auto; }
   .lp-show-info ul { justify-content: center; text-align: left; }
