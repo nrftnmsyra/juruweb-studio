@@ -194,6 +194,8 @@ const translations = {
   "Hijau zaitun": ["Olive green", "橄榄绿"],
   "Biru": ["Blue", "蓝色"],
   "Hijau": ["Green", "绿色"],
+  "Merah": ["Red", "红色"],
+  "Warna-warni": ["Multicolour", "多彩"],
   "Cuba demo RSVP": ["Try the RSVP demo", "体验 RSVP"],
   "Bahasa": ["Language", "语言"],
   "Demo RSVP": ["RSVP demo", "RSVP 演示"],

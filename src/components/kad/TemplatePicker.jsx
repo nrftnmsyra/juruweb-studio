@@ -91,7 +91,7 @@ export default function TemplatePicker({ children, lang }) {
         </div>
         <div className="kd-wrap kd-tools">
           <h3 aria-live="polite">{tpl.name} <span>{tr(colour.name)}</span></h3>
-          <fieldset className="kd-cols" aria-label={tr('Warna')}>
+          {tpl.colours.length > 1 && <fieldset className="kd-cols" aria-label={tr('Warna')}>
             {tpl.colours.map((c, i) => (
               <label key={c.id} className="kd-col" style={{ '--dot': c.dot }}>
                 <input type="radio" name="warna" aria-label={tr(c.name)} checked={c === colour}
@@ -99,7 +99,7 @@ export default function TemplatePicker({ children, lang }) {
                 <MdCheck aria-hidden="true" />
               </label>
             ))}
-          </fieldset>
+          </fieldset>}
           <a className="kd-btn kd-btn--wa" href="#pakej">{tr('Pilih pakej')}<MdArrowForward /></a>
         </div>
         <dialog ref={dialog} className="kd-zoom" aria-label={choice} onClick={() => dialog.current.close()}>
