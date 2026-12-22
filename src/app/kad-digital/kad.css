@@ -293,6 +293,8 @@ html:has(.kd-zoom[open]) { overflow: hidden; }
 .kd-extras input { width: 19px; height: 19px; flex: none; accent-color: var(--accent); cursor: pointer; }
 .kd-extras summary { cursor: pointer; font-size: .88rem; }
 .kd-extras img { margin-top: 12px; }
+.kd-note { display: inline-flex; align-items: center; justify-content: center; gap: 6px; color: #6b6f6d; }
+.kd-note svg { flex: none; font-size: 1.15em; }
 .kd-options .kd-btn { width: 100%; min-height: 54px; }
 .kd-options .kd-btn span { margin-left: auto; }
 @media (max-width: 760px) {
@@ -547,4 +549,37 @@ html:has(.kd-zoom[open]) { overflow: hidden; }
 /* Phones: the line under each section heading reads a touch smaller. */
 @media (max-width: 760px) {
   .kd-lead, .kd-gallery-head .kd-lead { font-size: .88rem; line-height: 1.6; }
+}
+
+/* Phones: everything centred. Rows that pair a label with a price (extras, order summary) stay as rows. */
+@media (max-width: 760px) {
+  .kd-hero-say, .kd-options, .kd-rsvp-in > *, .kd-how, .kd-foot { text-align: center; }
+  .kd-hero-say > :first-child { margin-inline: auto; }
+  .kd-acts { justify-content: center; }
+  .kd-options .kd-lead a:not(.kd-btn) { margin-left: 6px; }
+  .kd-plan ul { text-align: left; }
+  .kd-extras label { text-align: left; }
+  .kd-extras summary { text-align: center; }
+  .kd-hint { margin-inline: auto; padding: 0; border-left: 0; }
+  .kd-rsvp .kd-btn { margin-inline: auto; }
+  .kd-how li { padding-left: 0; text-align: center; }
+  .kd-how li::before { position: static; margin-bottom: .6rem; }
+  .kd .kd-how .kd-head { text-align: center; }
+  .kd-rsvp .kd-phone { text-align: left; }
+}
+
+/* Every button that opens WhatsApp wears WhatsApp green. */
+.kd a.kd-btn[href*="redirect-whatsapp"] {
+  --face: linear-gradient(175deg, #3fdc7c, #25d366 48%, #1ebe5b);
+  --edge: #128c4a;
+  --shine: #ffffff55;
+  color: white;
+  border-color: #128c4a40;
+}
+/* Header one: outline in WhatsApp green on desktop; hidden on phones. */
+.kd .kd-nav a.kd-btn[href*="redirect-whatsapp"] { background: none; border: 1.5px solid #25d366; color: white; box-shadow: none; }
+.kd .kd-nav a.kd-btn[href*="redirect-whatsapp"] svg { color: #25d366; }
+@media (max-width: 760px) {
+  .kd .kd-nav a.kd-btn[href*="redirect-whatsapp"] { display: none; }
+  .kd-nav-in { justify-content: flex-start; }
 }
