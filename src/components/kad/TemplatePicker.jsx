@@ -5,7 +5,7 @@ import { translator } from './languages';
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { FaWhatsapp } from 'react-icons/fa';
-import { MdArrowForward, MdCheck, MdClose, MdZoomIn } from 'react-icons/md';
+import { MdArrowForward, MdCheck, MdClose, MdInfo, MdZoomIn } from 'react-icons/md';
 import OpeningVideo from './OpeningVideo';
 import { TEMPLATES, PACKAGES, BOARD_PRICE, orderLink } from '@/lib/kadDigital';
 
@@ -13,12 +13,13 @@ const src = (t, c) => `/kad-digital/${t.id}-${c.id}.webp`;
 
 export default function TemplatePicker({ children, lang }) {
   const tr = translator(lang);
-  const [index, setIndex] = useState(3);
-  const [picked, setPicked] = useState({ lace: 2 });
+  const [index, setIndex] = useState(0);
+  const [picked, setPicked] = useState({});
   const [plan, setPlan] = useState(PACKAGES[0]);
   const [board, setBoard] = useState(false);
   const [custom, setCustom] = useState(false);
   const dialog = useRef(null);
+  const [zoom, setZoom] = useState(false);   // the card's video only loads while the zoom is open
   const touch = useRef(null);
   const tpl = TEMPLATES[index];
   const colourOf = (t) => t.colours[picked[t.id] ?? 0];
@@ -61,7 +62,7 @@ export default function TemplatePicker({ children, lang }) {
         <div className="kd-wrap kd-gallery-head">
           <div>
             <h2>{tr('Koleksi jemputan')}</h2>
-            <p className="kd-lead">{tr('Pilih kad untuk menukar warna. Tekan kad tengah untuk melihat butirannya.')}</p>
+            <p className="kd-lead">{tr('Leret untuk tengok design lain. Tekan kad tengah untuk melihat butirannya.')}</p>
           </div>
         </div>
         <div className="kd-stage"
@@ -82,7 +83,7 @@ export default function TemplatePicker({ children, lang }) {
               <button type="button" key={t.id} className="kd-card"
                 style={{ '--offset': offset, '--depth': Math.abs(offset) }}
                 aria-label={offset ? `${tr('Pilih')} ${t.name}` : `${tr('Besarkan')} ${choice}`}
-                onClick={() => offset ? setIndex(i) : dialog.current.showModal()}>
+                onClick={() => { if (offset) setIndex(i); else { setZoom(true); dialog.current.showModal(); } }}>
                 <Image src={src(t, colourOf(t))} alt="" width={720} height={1280} unoptimized draggable={false} />
                 {!offset && <MdZoomIn />}
               </button>
@@ -91,7 +92,7 @@ export default function TemplatePicker({ children, lang }) {
         </div>
         <div className="kd-wrap kd-tools">
           <h3 aria-live="polite">{tpl.name} <span>{tr(colour.name)}</span></h3>
-          <fieldset className="kd-cols" aria-label={tr('Warna')}>
+          {tpl.colours.length > 1 && <fieldset className="kd-cols" aria-label={tr('Warna')}>
             {tpl.colours.map((c, i) => (
               <label key={c.id} className="kd-col" style={{ '--dot': c.dot }}>
                 <input type="radio" name="warna" aria-label={tr(c.name)} checked={c === colour}
@@ -99,12 +100,15 @@ export default function TemplatePicker({ children, lang }) {
                 <MdCheck aria-hidden="true" />
               </label>
             ))}
-          </fieldset>
+          </fieldset>}
           <a className="kd-btn kd-btn--wa" href="#pakej">{tr('Pilih pakej')}<MdArrowForward /></a>
         </div>
-        <dialog ref={dialog} className="kd-zoom" aria-label={choice} onClick={() => dialog.current.close()}>
+        <dialog ref={dialog} className="kd-zoom" aria-label={choice} onClick={() => dialog.current.close()} onClose={() => setZoom(false)}>
           <button type="button" aria-label={tr('Tutup')}><MdClose /></button>
-          <Image src={src(tpl, colour)} alt={choice} width={720} height={1280} unoptimized />
+          {zoom
+            ? <video key={tpl.id} src={`/kad-digital/video/${tpl.id}.mp4`} poster={src(tpl, colour)} autoPlay muted loop playsInline
+                aria-label={choice} onClick={(e) => e.stopPropagation()} />
+            : <Image src={src(tpl, colour)} alt={choice} width={720} height={1280} unoptimized />}
         </dialog>
       </section>
 
@@ -134,7 +138,7 @@ export default function TemplatePicker({ children, lang }) {
               <summary>{tr('Lihat contoh welcome board')}</summary>
               <Image src="/kad-digital/aksara-board.webp" alt={tr('Welcome board magnolia di hadapan pelamin')} width={1536} height={1024} sizes="520px" />
             </details>
-            <small>{tr('Kos cetakan tidak termasuk.')}</small>
+            <small className="kd-note"><MdInfo aria-hidden="true" />{tr('Kos cetakan tidak termasuk.')}</small>
           </div>
           <a className="kd-btn kd-btn--wa" href={orderLink(message, lang)} target="_blank" rel="noopener noreferrer">
             <FaWhatsapp /> {tr('Tempah di WhatsApp')}<span aria-live="polite">RM{total}</span>
