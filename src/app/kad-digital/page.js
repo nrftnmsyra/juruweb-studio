@@ -41,7 +41,7 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
 export default async function KadDigitalPage({ searchParams }) {
   const lang = language((await searchParams).lang);
   const tr = translator(lang);
-  const ask = orderLink(tr('Hi Juruweb! Saya nak tanya pasal kad kahwin digital Aksara.'));
+  const ask = orderLink(tr('Hi Juruweb! Saya nak tanya pasal kad kahwin digital Aksara.'), lang);
 
   return (
     <div className="kd" id="atas" lang={lang === 'zh' ? 'zh-Hans' : lang}>

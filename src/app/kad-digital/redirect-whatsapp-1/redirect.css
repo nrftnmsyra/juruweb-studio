@@ -1,0 +1,9 @@
+.kd.kd-redirect { min-height: 100svh; display: grid; place-items: center; padding: 24px; background: radial-gradient(circle at 50% 35%, #fffdf6, #f1f4ef 75%); text-align: center; }
+.kd-redirect-in { display: grid; justify-items: center; max-width: 380px; }
+.kd-redirect .kd-logo { width: 190px; margin-bottom: 30px; pointer-events: none; }
+.kd-redirect-spin { width: 44px; height: 44px; margin-bottom: 22px; border-radius: 50%; border: 3px solid #13845d2e; border-top-color: #13845d; animation: kd-spin .8s linear infinite; }
+@keyframes kd-spin { to { rotate: 360deg; } }
+.kd-redirect h1 { margin: 0 0 8px; font-size: 1.35rem; letter-spacing: -.02em; }
+.kd-redirect p { margin: 0 0 22px; font-size: .92rem; line-height: 1.5; color: var(--dim); }
+.kd-redirect-link { font-size: .86rem; font-weight: 600; color: #13845d; text-decoration: underline; text-underline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .kd-redirect-spin { animation-duration: 2.4s; } }

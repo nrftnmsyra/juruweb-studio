@@ -1,11 +1,21 @@
 // Packages and templates for /kad-digital. Change a price here and it updates
 // everywhere on the page.
 
-// Orders for the cards go straight to this WhatsApp. Digits only, with the country code.
+// Orders for the cards go to this WhatsApp. Digits only, with the country code.
 const KAD_WHATSAPP = '60174287801';
 
-/** Opens WhatsApp with the message already typed in. */
-export const orderLink = (text) => `https://wa.me/${KAD_WHATSAPP}?text=${encodeURIComponent(text)}`;
+/**
+ * Every WhatsApp button goes through /kad-digital/redirect-whatsapp-1, never straight to wa.me,
+ * so the number is chosen in one place and every lead passes through one page.
+ */
+export const orderLink = (text, lang = 'ms') => {
+  const query = new URLSearchParams({ text });
+  if (lang !== 'ms') query.set('lang', lang);
+  return `/kad-digital/redirect-whatsapp-1?${query}`;
+};
+
+/** The real wa.me link. Only the redirect page may build it. */
+export const waLink = (text) => `https://wa.me/${KAD_WHATSAPP}${text ? `?text=${encodeURIComponent(text)}` : ''}`;
 
 // `name` is the set's own name; `kind` says what's in it.
 export const PACKAGES = [
