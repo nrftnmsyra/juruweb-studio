@@ -8,25 +8,103 @@ export const CTA_LINK = process.env.NEXT_PUBLIC_CTA_URL || 'https://linktr.ee/ju
 // the visitor's build pre-filled. Empty falls back to CTA_LINK.
 export const WHATSAPP_NUMBER = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '';
 
-// Live client sites, tagged by trade so the wall can surface the visitor's own.
+// Selected website designs from Atyn’s Lab.
 export const SITES = [
-  { name: 'Cat Rumah', domain: 'catrumah.com.my', trade: 'home' },
-  { name: 'Wall Panel', domain: 'wallpanel.my', trade: 'retail' },
-  { name: 'Catering Service', domain: 'cateringservice.my', trade: 'food' },
-  { name: 'Electrician 24 Hour', domain: 'electrician24hour.my', trade: 'home' },
-  { name: 'Sleep Test', domain: 'sleeptest.my', trade: 'health' },
-  { name: 'Kerusi Meja', domain: 'kerusimeja.my', trade: 'retail' },
-  { name: 'Cat Boarding', domain: 'catboarding.my', trade: 'home' },
-  { name: 'Plumbing Services', domain: 'plumbingservices.my', trade: 'home' },
-  { name: 'Lori Kren', domain: 'lorikren.com.my', trade: 'rental' },
-  { name: 'Concrete Mixer', domain: 'concretemixer.my', trade: 'rental' },
-  { name: 'Ibnu Sina Care', domain: 'ibnusinacare.com.my', trade: 'health' },
-  { name: 'Sewa Van Johor', domain: 'sewavanjohor.my', trade: 'rental' },
-  { name: 'Oxygen Tank', domain: 'oxygentank.my', trade: 'rental' },
-  { name: 'Air Compressor', domain: 'air-compressor.my', trade: 'rental' },
-  { name: 'Cold Room Rental', domain: 'coldroomrental.my', trade: 'rental' },
-  { name: 'Motor Sewa', domain: 'motorsewa.com.my', trade: 'rental' },
+  { id: 'easygo', name: 'EasyGo Car Rental', domain: 'easygo-car-rental.utopiaai.my', trade: 'rental' },
+  { id: 'haosewa', name: 'Hao Sewa', domain: 'hao-sewa-table-chair.utopiaai.my', trade: 'rental' },
+  { id: 'scaffold', name: 'ScaffoldGo', domain: 'scaffoldgo.utopiaai.my', trade: 'rental' },
+  { id: 'grillpro', name: 'GrillPro', domain: 'grillrumah.my', trade: 'home' },
+  { id: 'aircondsejuk', name: 'Aircond Sejuk Pro', domain: 'aircond-sejuk-pro.utopiaai.my', trade: 'home' },
+  { id: 'pvcceiling', name: 'CeilingWorks', domain: 'pvcceiling.my', trade: 'home' },
+  { id: 'wallpanel', name: 'PanelHaus', domain: 'wallpanel.com.my', trade: 'retail' },
+  { id: 'bathworks', name: 'BathWorks Malaysia', domain: 'bathroommalaysia.my', trade: 'retail' },
+  { id: 'pilates', name: 'Ruang Pilates', domain: 'ruang-pilates.utopiaai.my', trade: 'retail' },
+  { id: 'sajicatering', name: 'Saji Catering', domain: 'saji-catering.utopiaai.my', trade: 'food' },
+  { id: 'gulamelaka', name: 'Warisan Gula Melaka', domain: 'gulamelaka.com.my', trade: 'food' },
+  { id: 'watermelon', name: 'FreshMelon', domain: 'watermelon.com.my', trade: 'food' },
+  { id: 'dengkur', name: 'DengkurCare', domain: 'dengkur.my', trade: 'health' },
+  { id: 'yuwell', name: 'Yuwell Care Malaysia', domain: 'yuwellmedical.my', trade: 'health' },
+  { id: 'bipap', name: 'MyBiPAP', domain: 'bipap.my', trade: 'health' },
 ];
+
+// One line per design, taken from what each site itself says.
+export const SITE_DESC = {
+  easygo: {
+    en: 'Car rental across Peninsular Malaysia from RM80 a day, planned in one short form.',
+    ms: 'Sewa kereta di Semenanjung Malaysia dari RM80 sehari, dirancang dalam satu borang ringkas.',
+    zh: '马来西亚半岛租车，每天 RM80 起，一份简短表格就能安排。',
+  },
+  haosewa: {
+    en: 'Table and chair rental for homes, shops and halls in the Klang Valley, 17 items with list prices.',
+    ms: 'Sewa meja dan kerusi untuk rumah, kedai dan dewan di Lembah Klang, 17 item dengan harga tersenarai.',
+    zh: '巴生谷住家、店铺与礼堂的桌椅租赁，17 项物品附价格。',
+  },
+  scaffold: {
+    en: 'Monthly scaffolding rental across Peninsular Malaysia, standard sets from RM15 a month.',
+    ms: 'Sewa scaffolding bulanan di Semenanjung Malaysia, set standard dari RM15 sebulan.',
+    zh: '马来西亚半岛棚架月租，标准套装每月 RM15 起。',
+  },
+  grillpro: {
+    en: 'Made-to-measure home grilles for doors, windows and sliding doors, with a free quote.',
+    ms: 'Grill rumah ikut ukuran untuk pintu, tingkap dan sliding door, dengan sebut harga percuma.',
+    zh: '按尺寸订制门、窗与推拉门铁花，免费报价。',
+  },
+  aircondsejuk: {
+    en: 'Aircond servicing from RM99 a unit and installation from RM320, around Seremban, Nilai and Senawang.',
+    ms: 'Servis aircond dari RM99 seunit dan pasang dari RM320, sekitar Seremban, Nilai dan Senawang.',
+    zh: '冷气保养每台 RM99 起，安装 RM320 起，服务芙蓉、汝来与士年纳一带。',
+  },
+  pvcceiling: {
+    en: 'PVC ceiling supply and installation for car porches, bathrooms and living rooms, with an itemised quote.',
+    ms: 'Bekal dan pasang siling PVC untuk porch kereta, bilik air dan ruang tamu, dengan sebut harga terperinci.',
+    zh: 'PVC 天花板供应与安装，适用于车廊、浴室与客厅，附明细报价。',
+  },
+  wallpanel: {
+    en: 'Wood, fluted, PVC, acoustic and marble wall panels, promo from RM25/sqft with installation.',
+    ms: 'Panel dinding kayu, fluted, PVC, akustik dan marmar, promosi dari RM25 sekaki persegi termasuk pasang.',
+    zh: '木纹、凹槽、PVC、吸音与大理石墙板，促销每平方尺 RM25 起含安装。',
+  },
+  bathworks: {
+    en: 'Bathroom renovation with published starting prices: a full renovation from RM5,000.',
+    ms: 'Renovasi bilik air dengan harga permulaan yang jelas: renovasi penuh dari RM5,000.',
+    zh: '浴室翻新公开起价：全套翻新 RM5,000 起。',
+  },
+  pilates: {
+    en: 'Pilates reformers sized for your home: foldable options, monthly rental or purchase.',
+    ms: 'Pilates reformer yang muat ruang rumah anda: pilihan boleh lipat, sewa bulanan atau beli.',
+    zh: '适合居家空间的普拉提床：可折叠款，月租或购买。',
+  },
+  sajicatering: {
+    en: 'Catering packages from RM15 per pax in KL, Selangor and Putrajaya, set menus or your own pick.',
+    ms: 'Pakej katering dari RM15/pax di KL, Selangor dan Putrajaya, menu tetap atau pilih sendiri.',
+    zh: '餐饮配套每位 RM15 起，服务吉隆坡、雪兰莪与布城，固定或自选菜单。',
+  },
+  gulamelaka: {
+    en: 'Gula melaka in blocks, powder and syrup, Halal JAKIM, delivered across Malaysia.',
+    ms: 'Gula melaka blok, serbuk dan sirap, Halal JAKIM, hantar ke seluruh Malaysia.',
+    zh: '椰糖块、椰糖粉与椰糖浆，JAKIM 清真认证，全马配送。',
+  },
+  watermelon: {
+    en: 'Red, seedless and mini watermelons by the piece, kilo or tonne for homes, shops and caterers.',
+    ms: 'Tembikai merah, tanpa biji dan mini ikut biji, kilo atau tan untuk rumah, kedai dan katerer.',
+    zh: '红肉、无籽与迷你西瓜，按个、公斤或吨供应住家、商店与餐饮业者。',
+  },
+  dengkur: {
+    en: 'A guide to snoring and sleep apnea signs and sleep tests, then a sleep assessment on WhatsApp.',
+    ms: 'Panduan punca dengkur, tanda sleep apnea dan ujian tidur, kemudian tanya penilaian tidur di WhatsApp.',
+    zh: '了解打鼾原因、睡眠窒息症征兆与睡眠检测，再通过 WhatsApp 咨询评估。',
+  },
+  yuwell: {
+    en: 'Oxygen concentrators, CPAP, nebulisers and BP monitors for Malaysian homes and caregivers.',
+    ms: 'Oxygen concentrator, CPAP, nebuliser dan meter tekanan darah untuk rumah dan penjaga di Malaysia.',
+    zh: '为马来西亚家庭与看护者提供制氧机、CPAP、雾化器与血压计。',
+  },
+  bipap: {
+    en: 'ResMed AirCurve 10 V-Auto BiPAP from an authorised reseller, as a package or a monthly plan.',
+    ms: 'ResMed AirCurve 10 V-Auto BiPAP dari penjual sah, beli pakej atau bayar bulanan.',
+    zh: '授权经销商的 ResMed AirCurve 10 V-Auto BiPAP，可整套购买或按月付款。',
+  },
+};
 
 // Awning, neon and preview colour for each trade.
 export const TRADE_COLORS = {

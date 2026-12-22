@@ -335,15 +335,19 @@ export default function LandingClient() {
             <div className="lp-ground">
               <Image className="lp-pillar" src="/street/pillar.webp" alt="" width={240} height={1057} unoptimized />
               <div className="lp-bay">
-                <div className="lp-cta-sign" aria-hidden="true">
-                  {tr('tl.open')}
+                <div className="lp-invite">
+                  <div className="lp-cta-sign" aria-hidden="true">
+                    {tr('tl.open')}
+                  </div>
+                  <h3>{tr('cta.title')}</h3>
                 </div>
-                <h3>{tr('cta.title')}</h3>
-                <p>{tr('cta.body')}</p>
-                <a className="lp-btn lp-btn--wa" href={CTA_LINK} target="_blank" rel="noopener noreferrer">
-                  <FaWhatsapp />
-                  <span>{tr('cta.button')}</span>
-                </a>
+                <div className="lp-contact">
+                  <p>{tr('cta.body')}</p>
+                  <a className="lp-btn lp-btn--wa" href={CTA_LINK} target="_blank" rel="noopener noreferrer">
+                    <FaWhatsapp />
+                    <span>{tr('cta.button')}</span>
+                  </a>
+                </div>
                 <Image className="lp-juju-peek" src="/brand/juju-intai.webp" alt="" width={640} height={263} unoptimized />
                 <div className="lp-shutter" aria-hidden="true" />
               </div>

@@ -5,8 +5,8 @@ import Image from 'next/image';
 import { SITES } from '@/lib/landingData';
 import { t } from '@/lib/landingCopy';
 
-const PICKS = ['cateringservice.my', 'sewavanjohor.my', 'motorsewa.com.my', 'coldroomrental.my', 'catboarding.my']
-  .map((domain) => SITES.find((s) => s.domain === domain));
+const PICKS = ['wallpanel', 'sajicatering', 'easygo', 'dengkur', 'grillpro']
+  .map((id) => SITES.find((site) => site.id === id));
 
 /** Client sites on a curved stage that turns by itself. Hover or focus holds it; a swipe turns it by hand. */
 export default function HeroShowcase({ lang }) {
@@ -45,7 +45,7 @@ export default function HeroShowcase({ lang }) {
           return (
             <div key={site.domain} className="lp-show-item" data-pos={pos} aria-hidden={pos !== 0}>
               <Image
-                src={`/work/${site.domain}.jpg`}
+                src={`/work/lab/${site.id}.webp`}
                 alt={`${site.name}, ${site.domain}`}
                 width={1120}
                 height={700}
