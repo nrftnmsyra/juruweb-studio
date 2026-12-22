@@ -634,6 +634,28 @@ html:has(.lp), body:has(> .lp) { height: auto; width: auto; overflow: visible; b
 /* ---------- the showroom ---------- */
 .lp-work { position: relative; overflow: hidden; background: radial-gradient(120% 80% at 50% 0%, #3a1046, #1d0722 55%, #12060f); }
 .lp-work .lp-head, .lp-show { position: relative; z-index: 2; }
+/* A night street behind the showroom, so it doesn't read as more of the hero. */
+.lp-work { background: linear-gradient(#1d0722, transparent 220px), linear-gradient(180deg, #170a2c, #1b0d33 45%, #120821); }
+.lp-work::before {
+  content: ''; position: absolute; inset: auto 0 0; height: clamp(230px, 30vw, 380px); z-index: 0; pointer-events: none;
+  background:
+    url('/street/road.webp') center bottom / auto 22% repeat-x,
+    url('/street/n-a.webp') 0% calc(100% - 4%) / auto 82% no-repeat,
+    url('/street/k-shop.webp') 20% calc(100% - 4%) / auto 84% no-repeat,
+    url('/street/n-b.webp') 40% calc(100% - 4%) / auto 82% no-repeat,
+    url('/street/k-tower.webp') 60% calc(100% - 4%) / auto 96% no-repeat,
+    url('/street/n-c.webp') 80% calc(100% - 4%) / auto 82% no-repeat,
+    url('/street/n-d.webp') 100% calc(100% - 4%) / auto 82% no-repeat;
+  opacity: .28; filter: saturate(.8);
+  mask-image: linear-gradient(transparent, #000 40%);
+}
+.lp-work::after {
+  content: ''; position: absolute; inset: 0 0 auto; height: 70%; z-index: 0; pointer-events: none;
+  background: radial-gradient(1.5px 1.5px at 12% 18%, #fff9, transparent), radial-gradient(1px 1px at 28% 8%, #fff7, transparent),
+    radial-gradient(1.5px 1.5px at 47% 22%, #fff8, transparent), radial-gradient(1px 1px at 66% 12%, #fff7, transparent),
+    radial-gradient(1.5px 1.5px at 83% 26%, #fff8, transparent), radial-gradient(1px 1px at 92% 6%, #fff6, transparent),
+    radial-gradient(1px 1px at 6% 40%, #fff5, transparent), radial-gradient(1px 1px at 74% 44%, #fff5, transparent);
+}
 .lp-show { margin-top: 2rem; }
 .lp-show-chips { justify-content: center; }
 .lp-show-main {
@@ -664,7 +686,7 @@ html:has(.lp), body:has(> .lp) { height: auto; width: auto; overflow: visible; b
 .lp-show-btn:hover { transform: translateY(-2px); }
 .lp-show-btn svg { font-size: 1.15rem; }
 .lp-show-btn--visit { background: var(--paper); color: #1b0620; }
-.lp-show-btn--wa { background: #25d366; color: #052e16; }
+.lp-show-btn--wa { background: #25d366; color: #fff; }
 .lp-show-dom { display: block; margin-top: 1rem; color: var(--dim); font-size: 0.88rem; opacity: 0.8; overflow-wrap: anywhere; }
 
 .lp-show-stage { position: relative; padding: 0 6% 7% 0; animation: lp-show-in 0.5s var(--spring) both; }
@@ -940,7 +962,22 @@ html:has(.lp), body:has(> .lp) { height: auto; width: auto; overflow: visible; b
 .lp-which-a dd { margin: 0; font-weight: 600; text-align: right; }
 
 /* ---------- neighbours at their windows ---------- */
-.lp-rev { padding-bottom: 0; background: linear-gradient(180deg, var(--ink), #4a1452); }
+.lp-rev { padding-bottom: 0; overflow-x: clip; background:
+  linear-gradient(#2a0f34aa, #2a0f34aa),
+  url('/street/k-tower.webp') left calc(50% - 760px) bottom / auto 74% no-repeat,
+  url('/street/n-b.webp') right calc(50% - 760px) bottom / auto 66% no-repeat,
+  linear-gradient(var(--ink), #3b1745 70%); }
+.lp-rev .lp-head { position: relative; z-index: 1; }
+/* The KL skyline at dusk, its base tucked behind the roof. */
+.lp-rev .lp-bldg { position: relative; }
+.lp-rev .lp-bldg::before {
+  content: ''; position: absolute; z-index: 0; pointer-events: none;
+  left: 50%; width: 100vw; translate: -50% 0;
+  bottom: calc(100% - 2.6rem - clamp(35px, 5vw, 62px));
+  height: clamp(300px, 46vw, 640px);
+  background: url('/street/sky-city.webp') center bottom / cover no-repeat;
+  mask-image: linear-gradient(transparent, #000 40%);
+}
 /* flow-root keeps the signboard's lamps overlapping the wall above, not dragging the floor up. */
 .lp-bldg { display: flow-root; --post: clamp(34px, 7.5vw, 96px); }
 /* Wider than the walls, so the eaves overhang. */
@@ -986,7 +1023,13 @@ html:has(.lp), body:has(> .lp) { height: auto; width: auto; overflow: visible; b
 
 /* ---------- the shutter goes up ---------- */
 .lp-cta { position: relative; padding-bottom: clamp(2rem, 4vw, 3.5rem); text-align: center; overflow-x: clip; }
-.lp-cta { background: linear-gradient(#4a1452, var(--ink)); }
+.lp-cta { background:
+  linear-gradient(transparent 55%, var(--ink)),
+  url('/street/road.webp') center bottom / auto clamp(90px, 14vw, 170px) repeat-x,
+  linear-gradient(#140716b0, #140716b0),
+  url('/street/n-a.webp') left calc(50% - 700px) bottom clamp(60px, 9vw, 120px) / auto 78% no-repeat,
+  url('/street/k-shop.webp') right calc(50% - 700px) bottom clamp(60px, 9vw, 120px) / auto 78% no-repeat,
+  #140716; }
 .lp-board { position: relative; z-index: 2; display: block; width: 100%; height: auto; min-height: 128px; margin-top: calc(-1 * clamp(34px, 4vw, 52px)); object-fit: cover; pointer-events: none; filter: drop-shadow(0 16px 16px rgba(0, 0, 0, 0.55)); }
 .lp-ground { position: relative; display: grid; grid-template-columns: var(--post) 1fr var(--post); background: url('/street/plank.webp') 0 0 / 1000px auto; }
 .lp-pillar { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: fill; }
