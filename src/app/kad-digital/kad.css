@@ -576,9 +576,19 @@ html:has(.kd-zoom[open]) { overflow: hidden; }
   color: white;
   border-color: #128c4a40;
 }
-/* Header one: outline in WhatsApp green on desktop; hidden on phones. */
-.kd .kd-nav a.kd-btn[href*="redirect-whatsapp"] { background: none; border: 1.5px solid #25d366; color: white; box-shadow: none; }
-.kd .kd-nav a.kd-btn[href*="redirect-whatsapp"] svg { color: #25d366; }
+/* Header one: same green button as the rest on desktop; hidden on phones. */
+.kd .kd-nav a.kd-btn[href*="redirect-whatsapp"] {
+  background: var(--face); border: 1px solid #128c4a40; color: white;
+  box-shadow: inset 0 1px 1px var(--shine), inset 0 -2px 3px #00191322, 0 3px 0 var(--edge), 0 10px 18px -6px #0c342f52;
+  transition: transform .18s, box-shadow .18s, filter .18s;
+}
+@media (hover: hover) {
+  .kd .kd-nav a.kd-btn[href*="redirect-whatsapp"]:hover { transform: translateY(-2px); filter: brightness(1.08); background: var(--face); }
+}
+.kd .kd-nav a.kd-btn[href*="redirect-whatsapp"]:active {
+  transform: translateY(2px); background: var(--face);
+  box-shadow: inset 0 2px 5px #00191340, 0 1px 0 var(--edge), 0 3px 6px #0c342f33;
+}
 @media (max-width: 760px) {
   .kd .kd-nav a.kd-btn[href*="redirect-whatsapp"] { display: none; }
   .kd-nav-in { justify-content: flex-start; }
