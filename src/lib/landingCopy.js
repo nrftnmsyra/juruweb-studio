@@ -5,7 +5,14 @@
 const COPY = {
   en: {
     'street.title': 'Take a walk down our street',
-    'street.sub': '16 real businesses, each with a website we built. Step into any shop.',
+    'street.sub': 'Explore 15 website designs from Atyn’s Lab. Choose a category to visit the shops.',
+    'show.visit': 'Visit website',
+    'show.want': 'I want one like this',
+    'show.c1': 'Designed around your own brand',
+    'show.c2': 'Fast and phone-friendly',
+    'show.c3': 'WhatsApp button on every page',
+    'show.c4': 'Ready for Google search',
+    'show.rail': 'Other designs in this category',
     'build.title': 'Finish this sentence',
     'build.sub': 'Tap a word to put it in. Your website and price follow.',
     'say.1': 'My business is',
@@ -91,7 +98,7 @@ const COPY = {
     's.social': 'Follow us',
 
     'work.title': 'Recent work',
-    'work.fact': 'in your trade · 16 live in total',
+    'work.fact': 'in your trade · 15 designs in total',
     'work.sub': 'Real clients at their own domains. The ones in your trade come first.',
 
     'band.title': 'Every one of these businesses owns its website outright',
@@ -168,7 +175,14 @@ const COPY = {
 
   ms: {
     'street.title': 'Jalan-jalan tengok kedai kami',
-    'street.sub': '16 bisnes sebenar, semua guna website yang kami bina. Masuklah mana-mana kedai.',
+    'street.sub': 'Terokai 15 reka bentuk website dari Atyn’s Lab. Pilih kategori untuk lihat kedai.',
+    'show.visit': 'Lawat website',
+    'show.want': 'Nak macam ni',
+    'show.c1': 'Reka bentuk ikut jenama sendiri',
+    'show.c2': 'Laju dan mesra telefon',
+    'show.c3': 'Butang WhatsApp di setiap halaman',
+    'show.c4': 'Sedia untuk carian Google',
+    'show.rail': 'Reka bentuk lain dalam kategori ini',
     'build.title': 'Lengkapkan ayat ini',
     'build.sub': 'Tekan perkataan untuk masukkan. Website dan harga terus berubah.',
     'say.1': 'Bisnes saya',
@@ -254,7 +268,7 @@ const COPY = {
     's.social': 'Ikuti kami',
 
     'work.title': 'Kerja terkini',
-    'work.fact': 'dalam bidang anda · 16 beroperasi',
+    'work.fact': 'dalam bidang anda · 15 reka bentuk',
     'work.sub': 'Klien sebenar di domain mereka sendiri. Yang sepadan dengan bidang anda di hadapan.',
 
     'band.title': 'Setiap bisnes ini memiliki laman web mereka sepenuhnya',
@@ -331,7 +345,14 @@ const COPY = {
 
   zh: {
     'street.title': '逛逛我们的店街',
-    'street.sub': '16 家真实商家，网站都由我们打造。随便走进一家看看。',
+    'street.sub': '探索 Atyn’s Lab 的 15 个网站设计。选择类别，逛逛店铺。',
+    'show.visit': '浏览网站',
+    'show.want': '我也要这样的',
+    'show.c1': '按您的品牌设计',
+    'show.c2': '快速且适合手机浏览',
+    'show.c3': '每页都有 WhatsApp 按钮',
+    'show.c4': '为 Google 搜索做好准备',
+    'show.rail': '此类别的其他设计',
     'build.title': '完成这句话',
     'build.sub': '点选词语放入句子，网站和价格会跟着变。',
     'say.1': '我的生意是',
@@ -417,7 +438,7 @@ const COPY = {
     's.social': '关注我们',
 
     'work.title': '近期作品',
-    'work.fact': '个同行业 · 共 16 个运行中',
+    'work.fact': '个同行业 · 共 15 个设计',
     'work.sub': '真实客户的独立域名，与您行业相符的排在前面。',
 
     'band.title': '这些生意，每一家都完整拥有自己的网站',
