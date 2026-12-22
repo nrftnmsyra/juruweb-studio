@@ -97,6 +97,8 @@ const translations = {
   "Jemputan untuk": ["Invitations for", "一纸喜帖"],
   "Hari bahagia anda.": ["your big day.", "见证你的大喜之日。"],
   "Padan warna majlis, kongsi di WhatsApp, terima RSVP terus.": ["Match your colours, share on WhatsApp, get RSVPs direct.", "配合婚礼颜色，WhatsApp 分享，直接收回复。"],
+  "Kad kahwin digital Aksara.": ["Aksara digital wedding invitations.", "Aksara 电子喜帖。"],
+  "Kad Kahwin Digital": ["Digital Wedding Invitation", "电子喜帖"],
   "Padankan kad dengan warna majlis anda, kongsi di WhatsApp dan terima RSVP terus daripada tetamu.": ["Match your invitation to your wedding colours, share it on WhatsApp and receive replies directly from your guests.", "挑选与婚礼主题相配的喜帖颜色，通过 WhatsApp 分享，直接收取宾客的出席回复。"],
   "Pilih rekaan": ["Pick a design", "挑选款式"],
   "Lihat demo": ["View demo", "观看演示"],
