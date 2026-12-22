@@ -170,7 +170,7 @@ export default function TemplatePicker({ children, lang }) {
             </a>
             <div className="kd-links">
               <a href="#pakej">{tr('Ubah pilihan')}</a>
-              <OpeningVideo lang={lang} />
+              <OpeningVideo id={tpl.id} name={tpl.name} poster={src(tpl, colour)} lang={lang} />
             </div>
           </div>
         </div>
