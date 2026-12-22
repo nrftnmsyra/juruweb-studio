@@ -13,8 +13,8 @@ const src = (t, c) => `/kad-digital/${t.id}-${c.id}.webp`;
 
 export default function TemplatePicker({ children, lang }) {
   const tr = translator(lang);
-  const [index, setIndex] = useState(3);
-  const [picked, setPicked] = useState({ lace: 2 });
+  const [index, setIndex] = useState(0);
+  const [picked, setPicked] = useState({});
   const [plan, setPlan] = useState(PACKAGES[0]);
   const [board, setBoard] = useState(false);
   const [custom, setCustom] = useState(false);
@@ -61,7 +61,7 @@ export default function TemplatePicker({ children, lang }) {
         <div className="kd-wrap kd-gallery-head">
           <div>
             <h2>{tr('Koleksi jemputan')}</h2>
-            <p className="kd-lead">{tr('Pilih kad untuk menukar warna. Tekan kad tengah untuk melihat butirannya.')}</p>
+            <p className="kd-lead">{tr('Leret untuk tengok design lain. Tekan kad tengah untuk melihat butirannya.')}</p>
           </div>
         </div>
         <div className="kd-stage"

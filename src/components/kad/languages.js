@@ -117,7 +117,7 @@ const translations = {
   "Pautan kad digital": ["Invitation links", "喜帖链接"],
   "Website untuk bisnes": ["Business websites", "企业网站"],
   "Koleksi jemputan": ["Invitation collection", "喜帖系列"],
-  "Pilih kad untuk menukar warna. Tekan kad tengah untuk melihat butirannya.": ["Choose a card to change its colour. Tap the centre card for a closer look.", "选择喜帖后即可更换颜色。点按中间的喜帖放大查看。"],
+  "Leret untuk tengok design lain. Tekan kad tengah untuk melihat butirannya.": ["Swipe to see other designs. Tap the centre card for a closer look.", "左右滑动查看其他款式。点按中间的喜帖放大查看。"],
   "Pilih": ["Choose", "选择"],
   "Besarkan": ["Enlarge", "放大"],
   "Warna": ["Colour", "颜色"],
